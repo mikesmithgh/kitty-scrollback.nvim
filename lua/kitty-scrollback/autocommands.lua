@@ -64,6 +64,12 @@ M.set_term_enter_autocmd = function(bufid)
     group = group,
     callback = save_view,
   })
+  -- Leaving Visual or Select mode does not trigger CursorMoved if the cursor stays in place
+  vim.api.nvim_create_autocmd({ 'ModeChanged' }, {
+    group = group,
+    pattern = '[vV\22sS\19]*:n*',
+    callback = save_view,
+  })
   vim.api.nvim_create_autocmd({ 'TermEnter' }, {
     group = group,
     buffer = bufid,
