@@ -2,9 +2,8 @@ local uv = vim.uv
 local ci_build = vim.env.CI == 'true' or vim.env.GITHUB_ACTIONS == 'true'
 
 local function lua_language_server_executable()
-  local lua_language_server
-  if vim.env.LUA_LS_SERVER then
-    lua_language_server = vim.env.LUA_LS_SERVER
+  local lua_language_server = vim.env.LUA_LS_SERVER or ''
+  if lua_language_server ~= '' then
     if vim.fn.executable(lua_language_server) == 0 then
       io.write(('LUS_LS_SERVER %s not found or not executable\n'):format(lua_language_server))
       os.exit(1)
