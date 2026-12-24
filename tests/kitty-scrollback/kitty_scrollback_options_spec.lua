@@ -48,8 +48,9 @@ $
         '--config',
         'ksb_example_status_win_show_timer',
       })
-      h.pause_seconds(3)
-      h.assert_screen_match(h.feed_kitty(), { pattern = '%(ctrl%+c to quit%)' })
+      -- the elapsed timer is only shown before 4.5s when show_timer is true
+      h.pause_seconds(2)
+      h.assert_screen_match(h.feed_kitty(), { pattern = '%d+%.%ds' })
     end)
   end)
 
