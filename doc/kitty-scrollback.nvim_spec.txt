@@ -42,11 +42,6 @@ KsbPrivate                                  *kitty-scrollback.launch.KsbPrivate*
         {kitty_loading_proc}  (vim.SystemObj|nil)  the background launch of the kitty overlay loading window, the window is closed by matching a kitty user variable
         {kitty_colors}        (table)
         {kitty_data}          (KsbKittyData)
-        {paste_winid}         (integer|nil)        the window ID of the paste window
-        {paste_bufid}         (integer|nil)        the buffer ID of the paste window
-        {footer_winid}        (integer|nil)        the window ID of the paste window footer
-        {footer_bufid}        (integer|nil)        the buffer ID of the paste window footer
-        {pos}                 (table|nil)
 
 
 M.setup({kitty_data_str})                        *kitty-scrollback.launch.setup*
@@ -74,28 +69,12 @@ M.setup_and_launch({kitty_data_str})  *kitty-scrollback.launch.setup_and_launch*
         {kitty_data_str}  (string)
 
 
-KsbBufWinData                                       *default_opts.KsbBufWinData*
-
-    Fields: ~
-        {bufid}  (integer|nil)
-        {winid}  (integer|nil)
-
-
-KsbPasteWindowData                             *default_opts.KsbPasteWindowData*
-
-    Fields: ~
-        {scrollback_buffer}    (KsbBufWinData)  data for the scrollback buffer
-        {paste_window}         (KsbBufWinData)  data for the paste window
-        {paste_window_footer}  (KsbBufWinData)  data for the paste window footer
-
-
 KsbCallbacks                                         *default_opts.KsbCallbacks*
 
     Fields: ~
-        {after_setup}               (fun(kitty_data:KsbKittyData,opts:KsbOpts)|nil)                                       callback executed after initializing kitty-scrollback.nvim
-        {after_launch}              (fun(kitty_data:KsbKittyData,opts:KsbOpts)|nil)                                       callback executed after launch started to process the scrollback buffer
-        {after_ready}               (fun(kitty_data:KsbKittyData,opts:KsbOpts)|nil)                                       callback executed after scrollback buffer is loaded and cursor is positioned
-        {after_paste_window_ready}  (fun(paste_window_data:KsbPasteWindowData,kitty_data:KsbKittyData,opts:KsbOpts)|nil)  callback executed after the paste window is opened or resized
+        {after_setup}   (fun(kitty_data:KsbKittyData,opts:KsbOpts)|nil)  callback executed after initializing kitty-scrollback.nvim
+        {after_launch}  (fun(kitty_data:KsbKittyData,opts:KsbOpts)|nil)  callback executed after launch started to process the scrollback buffer
+        {after_ready}   (fun(kitty_data:KsbKittyData,opts:KsbOpts)|nil)  callback executed after scrollback buffer is loaded and cursor is positioned
 
 
 KsbKittyGetText                                   *default_opts.KsbKittyGetText*
@@ -124,56 +103,6 @@ KsbStatusWindowOpts                           *default_opts.KsbStatusWindowOpts*
         {icons?}         (KsbStatusWindowIcons)  Icons displayed in the status window, defaults to 󰄛 󰣐 
 
 
-BoolOrFn                                                 *default_opts.BoolOrFn*
-
-    Type: ~
-        boolean|fun():boolean
-
-
-KsbWinOpts                                             *default_opts.KsbWinOpts*
-
-    Type: ~
-        table<string,any>
-
-
-KsbWinOptsOverrideFunction             *default_opts.KsbWinOptsOverrideFunction*
-
-    Type: ~
-        fun(paste_winopts:KsbWinOpts):KsbWinOpts
-
-
-KsbWinOptsOverride                             *default_opts.KsbWinOptsOverride*
-
-    Type: ~
-        KsbWinOpts|fun(paste_winopts:KsbWinOpts):KsbWinOpts
-
-
-                                 *default_opts.KsbFooterWinOptsOverrideFunction*
-KsbFooterWinOptsOverrideFunction
-
-    Type: ~
-        fun(footer_winopts:KsbWinOpts,paste_winopts:KsbWinOpts):KsbWinOpts
-
-
-KsbFooterWinOptsOverride                 *default_opts.KsbFooterWinOptsOverride*
-
-    Type: ~
-        KsbWinOpts|KsbFooterWinOptsOverrideFunction
-
-
-KsbPasteWindowOpts                             *default_opts.KsbPasteWindowOpts*
-
-    Fields: ~
-        {highlight_as_normal_win}   (BoolOrFn|nil)                  If true, use Normal highlight group. If false, use NormalFloat
-        {filetype}                  (string|nil)                    The filetype of the paste window. If nil, use the shell that is configured for kitty
-        {hide_footer}               (boolean|nil)                   If true, hide mappings in the footer when the paste window is initially opened
-        {winblend}                  (integer|nil)                   The winblend setting of the window, see :help winblend
-        {winopts_overrides}         (KsbWinOptsOverride|nil)        Paste float window overrides, see nvim_open_win() for configuration
-        {footer_winopts_overrides}  (KsbFooterWinOptsOverride|nil)  Paste footer window overrides, see nvim_open_win() for configuration
-        {yank_register}             (string|nil)                    register used during yanks to paste window, see :h registers
-        {yank_register_enabled}     (boolean|nil)                   If true, the `yank_register` copies content to the paste window. If false, disable yank to paste window
-
-
 KsbOpts                                                   *default_opts.KsbOpts*
 
     Fields: ~
@@ -182,7 +111,6 @@ KsbOpts                                                   *default_opts.KsbOpts*
         {restore_options}                  (boolean|nil)                                   if true, restore options that were modified while processing the scrollback buffer
         {highlight_overrides}              (KsbHighlights|nil)                             kitty-scrollback.nvim highlight overrides
         {status_window}                    (KsbStatusWindowOpts|nil)                       options for status window indicating that kitty-scrollback.nvim is ready
-        {paste_window}                     (KsbPasteWindowOpts|nil)                        options for paste window that sends commands to Kitty
         {kitty_get_text}                   (KsbKittyGetText|nil)                           options passed to get-text when reading scrollback buffer, see `kitty @ get-text --help`
         {checkhealth}                      (boolean|nil)                                   if true execute :checkhealth kitty-scrollback and skip setup
         {visual_selection_highlight_mode}  (string|"darken"|"kitty"|"nvim"|"reverse"|nil)
@@ -202,19 +130,8 @@ M.quit_all()                                     *kitty-scrollback.api.quit_all*
 
 
 M.close_or_quit_all()                   *kitty-scrollback.api.close_or_quit_all*
-    If the current buffer is the paste buffer, then close the window
     If the current buffer is the scrollback buffer, then quitall
     Otherwise, no operation
-
-
-M.execute_command()                       *kitty-scrollback.api.execute_command*
-    If the current buffer is the paste buffer, then quit and execute the paste
-    window contents in Kitty. Otherwise, no operation
-
-
-M.paste_command()                           *kitty-scrollback.api.paste_command*
-    If the current buffer is the paste buffer, then quit and paste the paste
-    window contents to Kitty. Otherwise, no operation
 
 
                                      *kitty-scrollback.api.paste_visual_command*
@@ -225,11 +142,6 @@ M.paste_visual_command()
 M.execute_visual_command()
 
 
-M.toggle_footer()                           *kitty-scrollback.api.toggle_footer*
-    If the current buffer is the paste buffer, toggle the footer window
-    open or closed. Otherwise, no operation
-
-
 KsbGenKittenModes                       *kitty-scrollback.api.KsbGenKittenModes*
 
     Type: ~
@@ -237,10 +149,6 @@ KsbGenKittenModes                       *kitty-scrollback.api.KsbGenKittenModes*
 
 
 M.generate_kittens()                     *kitty-scrollback.api.generate_kittens*
-
-
-                            *kitty-scrollback.api.generate_command_line_editing*
-M.generate_command_line_editing()
 
 
 M.checkhealth()                               *kitty-scrollback.api.checkhealth*
