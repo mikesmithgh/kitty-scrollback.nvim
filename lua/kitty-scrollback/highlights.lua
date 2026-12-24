@@ -17,9 +17,6 @@ local opts
 ---@field KittyScrollbackNvimStatusWinReadyIcon table|nil status window ready icon highlight group
 ---@field KittyScrollbackNvimStatusWinKittyIcon table|nil status window kitty icon highlight group
 ---@field KittyScrollbackNvimStatusWinNvimIcon table|nil status window vim icon highlight group
----@field KittyScrollbackNvimPasteWinNormal table|nil paste window Normal highlight group
----@field KittyScrollbackNvimPasteWinFloatBorder table|nil paste window FloatBorder highlight group
----@field KittyScrollbackNvimPasteWinFloatTitle table|nil paste window FloatTitle highlight group
 ---@field KittyScrollbackNvimVisual table|nil scrollback buffer window visual selection highlight group
 ---@field KittyScrollbackNvimNormal table|nil scrollback buffer window normal highlight group
 
@@ -53,37 +50,14 @@ local function normal_color()
   }
 end
 
-local function pastewin_color()
-  local hl_as_normal = M.has_default_or_vim_colorscheme()
-
-  if
-    opts.paste_window.highlight_as_normal_win
-    and type(opts.paste_window.highlight_as_normal_win) == 'function'
-  then
-    hl_as_normal = opts.paste_window.highlight_as_normal_win()
-  else
-    hl_as_normal = opts.paste_window.highlight_as_normal_win == true
-  end
-  local hl_name = hl_as_normal and 'Normal' or 'NormalFloat'
-  local hl_def = vim.api.nvim_get_hl(0, { name = hl_name, link = false })
-  local pastewin_hl = next(hl_def) and hl_def or {} -- can return vim.empty_dict() so convert to lua table
-  if hl_as_normal then
-    pastewin_hl = normal_color()
-  end
-  return pastewin_hl
-end
-
 ---@return KsbHighlights
 local function highlight_definitions()
   if not p.kitty_colors or not next(p.kitty_colors) then
     return {}
   end
-  local floatborder_fg_color =
-    ksb_util.darken(p.kitty_colors.foreground, 0.3, p.kitty_colors.background)
-
   local visual_hl_def = vim.api.nvim_get_hl(0, { name = 'Visual', link = false })
   visual_hl_def = next(visual_hl_def) and visual_hl_def or {} -- can return vim.empty_dict() so convert to lua table
-  local pastewin_hl = pastewin_color()
+  local normal_hl = normal_color()
   local visual_hl_configs = {
     reverse = {
       default = true,
@@ -97,13 +71,12 @@ local function highlight_definitions()
     },
     darken = {
       default = true,
-      bg = ksb_util.darken(fg_or_fallback(pastewin_hl), 0.2, bg_or_fallback(pastewin_hl)),
+      bg = ksb_util.darken(fg_or_fallback(normal_hl), 0.2, bg_or_fallback(normal_hl)),
     },
     nvim = visual_hl_def,
   }
   local visual_hl = visual_hl_configs[opts.visual_selection_highlight_mode]
     or visual_hl_configs.nvim
-  local normal_hl = normal_color()
 
   return {
     KittyScrollbackNvimVisual = visual_hl,
@@ -142,24 +115,6 @@ local function highlight_definitions()
       default = true,
       fg = '#87987e',
       bg = normal_hl.bg,
-    },
-    -- paste window
-    KittyScrollbackNvimPasteWinNormal = {
-      default = true,
-      bg = pastewin_hl.bg,
-      blend = opts.paste_window.winblend or 0,
-    },
-    KittyScrollbackNvimPasteWinFloatBorder = {
-      default = true,
-      bg = pastewin_hl.bg,
-      fg = floatborder_fg_color,
-      blend = opts.paste_window.winblend or 0,
-    },
-    KittyScrollbackNvimPasteWinFloatTitle = {
-      default = true,
-      bg = floatborder_fg_color,
-      fg = pastewin_hl.bg,
-      blend = opts.paste_window.winblend or 0,
     },
   }
 end

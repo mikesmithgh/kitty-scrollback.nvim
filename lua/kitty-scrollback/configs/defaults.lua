@@ -1,17 +1,7 @@
----@class KsbBufWinData
----@field bufid integer|nil
----@field winid integer|nil
-
----@class KsbPasteWindowData
----@field scrollback_buffer KsbBufWinData data for the scrollback buffer
----@field paste_window KsbBufWinData data for the paste window
----@field paste_window_footer KsbBufWinData data for the paste window footer
-
 ---@class KsbCallbacks
 ---@field after_setup fun(kitty_data:KsbKittyData, opts:KsbOpts)|nil callback executed after initializing kitty-scrollback.nvim
 ---@field after_launch fun(kitty_data:KsbKittyData, opts:KsbOpts)|nil callback executed after launch started to process the scrollback buffer
 ---@field after_ready fun(kitty_data:KsbKittyData, opts:KsbOpts)|nil callback executed after scrollback buffer is loaded and cursor is positioned
----@field after_paste_window_ready fun(paste_window_data:KsbPasteWindowData, kitty_data:KsbKittyData, opts:KsbOpts)|nil callback executed after the paste window is opened or resized
 
 ---@class KsbKittyGetText
 ---@field ansi boolean|nil If true, the text will include the ANSI formatting escape codes for colors, bold, italic, etc.
@@ -30,30 +20,12 @@
 ---@field show_timer? boolean If true, show a timer in the status window while kitty-scrollback.nvim is loading
 ---@field icons? KsbStatusWindowIcons Icons displayed in the status window, defaults to 󰄛 󰣐 
 
----@alias BoolOrFn boolean|fun():boolean
----@alias KsbWinOpts table<string, any>
----@alias KsbWinOptsOverrideFunction fun(paste_winopts:KsbWinOpts):KsbWinOpts
----@alias KsbWinOptsOverride KsbWinOpts|fun(paste_winopts:KsbWinOpts):KsbWinOpts
----@alias KsbFooterWinOptsOverrideFunction fun(footer_winopts:KsbWinOpts, paste_winopts:KsbWinOpts):KsbWinOpts
----@alias KsbFooterWinOptsOverride KsbWinOpts|KsbFooterWinOptsOverrideFunction
-
----@class KsbPasteWindowOpts
----@field highlight_as_normal_win BoolOrFn|nil If true, use Normal highlight group. If false, use NormalFloat
----@field filetype string|nil The filetype of the paste window. If nil, use the shell that is configured for kitty
----@field hide_footer boolean|nil If true, hide mappings in the footer when the paste window is initially opened
----@field winblend integer|nil The winblend setting of the window, see :help winblend
----@field winopts_overrides KsbWinOptsOverride|nil Paste float window overrides, see nvim_open_win() for configuration
----@field footer_winopts_overrides KsbFooterWinOptsOverride|nil Paste footer window overrides, see nvim_open_win() for configuration
----@field yank_register string|nil register used during yanks to paste window, see :h registers
----@field yank_register_enabled boolean|nil If true, the `yank_register` copies content to the paste window. If false, disable yank to paste window
-
 ---@class KsbOpts
 ---@field callbacks KsbCallbacks|nil fire and forget callback functions
 ---@field keymaps_enabled boolean|nil if true, enabled all default keymaps
 ---@field restore_options boolean|nil if true, restore options that were modified while processing the scrollback buffer
 ---@field highlight_overrides KsbHighlights|nil kitty-scrollback.nvim highlight overrides
 ---@field status_window KsbStatusWindowOpts|nil options for status window indicating that kitty-scrollback.nvim is ready
----@field paste_window KsbPasteWindowOpts|nil  options for paste window that sends commands to Kitty
 ---@field kitty_get_text KsbKittyGetText|nil options passed to get-text when reading scrollback buffer, see `kitty @ get-text --help`
 ---@field checkhealth boolean|nil if true execute :checkhealth kitty-scrollback and skip setup
 ---@field visual_selection_highlight_mode string | 'darken' | 'kitty' | 'nvim' | 'reverse' | nil
@@ -76,16 +48,6 @@ local default_opts = {
       heart = '󰣐', -- variants 󰣐 |  |  | ♥ |  | 󱢠 | 
       nvim = '', -- variants  |  |  | 
     },
-  },
-  paste_window = {
-    highlight_as_normal_win = nil,
-    filetype = nil,
-    hide_footer = false,
-    winblend = 0,
-    winopts_overrides = nil,
-    footer_winopts_overrides = nil,
-    yank_register = '',
-    yank_register_enabled = true,
   },
   kitty_get_text = {
     ansi = true,
