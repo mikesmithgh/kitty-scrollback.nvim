@@ -36,7 +36,7 @@ jobs:
           vimdoc: kitty-scrollback.nvim
           pandoc: "tmp_vimdoc_workdir/README.md"
           description: "kitty-scrollback.nvim"
-          version: "NVIM v0.10+"
+          version: "NVIM v0.12+"
           demojify: true
           toc: true
           dedupsubheadings: false

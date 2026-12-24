@@ -114,10 +114,6 @@ M.plug_mapping_names = {
 
   EXECUTE_VISUAL_CMD = '<Plug>(KsbExecuteVisualCmd)',
   PASTE_VISUAL_CMD = '<Plug>(KsbPasteVisualCmd)',
-
-  TOGGLE_FOOTER = '<Plug>(KsbToggleFooter)',
-  EXECUTE_CMD = '<Plug>(KsbExecuteCmd)',
-  PASTE_CMD = '<Plug>(KsbPasteCmd)',
 }
 
 M.display_error = function(msg)
@@ -263,8 +259,5 @@ M.create_tempfile = function(bufid, buf_name)
   local result = vim.fn.writefile(lines, tempfile)
   return tempfile, result == 0
 end
-
-M.command_line_editing_mode = vim.env.KITTY_SCROLLBACK_NVIM_MODE == 'command_line_editing'
-M.command_line_editing_mode_input = vim.env.KITTY_SCROLLBACK_NVIM_EDIT_INPUT
 
 return M

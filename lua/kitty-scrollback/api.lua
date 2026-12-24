@@ -1,5 +1,4 @@
 ---@mod kitty-scrollback.api
-local ksb_footer_win = require('kitty-scrollback.footer_win')
 local ksb_kitty_cmds = require('kitty-scrollback.kitty_commands')
 local ksb_util = require('kitty-scrollback.util')
 
@@ -21,33 +20,11 @@ M.quit_all = function()
   ksb_util.quitall()
 end
 
----If the current buffer is the paste buffer, then close the window
 ---If the current buffer is the scrollback buffer, then quitall
 ---Otherwise, no operation
 M.close_or_quit_all = function()
   if vim.api.nvim_get_current_buf() == p.bufid then
     M.quit_all()
-    return
-  end
-  if vim.api.nvim_get_current_buf() == p.paste_bufid then
-    vim.cmd.close({ bang = true })
-    return
-  end
-end
-
----If the current buffer is the paste buffer, then quit and execute the paste
----window contents in Kitty. Otherwise, no operation
-M.execute_command = function()
-  if vim.api.nvim_get_current_buf() == p.paste_bufid then
-    ksb_kitty_cmds.send_paste_buffer_text_to_kitty_and_quit(true)
-  end
-end
-
----If the current buffer is the paste buffer, then quit and paste the paste
----window contents to Kitty. Otherwise, no operation
-M.paste_command = function()
-  if vim.api.nvim_get_current_buf() == p.paste_bufid then
-    ksb_kitty_cmds.send_paste_buffer_text_to_kitty_and_quit(false)
   end
 end
 
@@ -59,22 +36,6 @@ end
 M.execute_visual_command = function()
   local visual_selection_lines = ksb_util.clear_yank_autocommand_and_get_visual_selection()
   ksb_kitty_cmds.send_lines_to_kitty_and_quit(visual_selection_lines, true)
-end
-
----If the current buffer is the paste buffer, toggle the footer window
----open or closed. Otherwise, no operation
-M.toggle_footer = function()
-  if vim.api.nvim_get_current_buf() == p.paste_bufid then
-    if p.footer_winid then
-      pcall(vim.api.nvim_win_close, p.footer_winid, true)
-      p.footer_winid = nil
-    else
-      local winopts = vim.api.nvim_win_get_config(p.paste_winid)
-      vim.schedule_wrap(ksb_footer_win.open_footer_window)(winopts)
-    end
-    vim.schedule_wrap(vim.cmd.doautocmd)('WinResized')
-    return
-  end
 end
 
 ---@alias KsbGenKittenModes string | 'maps' | 'commands'
@@ -148,115 +109,6 @@ M.generate_kittens = function(generate_modes)
 
   if #vim.api.nvim_list_uis() == 0 then -- if nvim is running in headless mode
     for _, line in pairs(configs) do
-      vim.print(line)
-    end
-    M.quit_all()
-  end
-end
-
-M.generate_command_line_editing = function(shell)
-  shell = (shell and next(shell)) and shell[1] or 'undefined'
-  local kitty_scrollback_edit_command_line = vim.fn.fnamemodify(
-    vim.api.nvim_get_runtime_file('scripts/edit_command_line.sh', false)[1],
-    ':p'
-  )
-  local kitty_scrollback_edit_command_line_bash = vim.fn.fnamemodify(
-    vim.api.nvim_get_runtime_file('scripts/edit_command_line.bash', false)[1],
-    ':p'
-  )
-
-  local configs = {
-    bash = {
-      [[# add the following environment variables to your bash config (e.g., ~/.bashrc)]],
-      [[# the editor defined in KITTY_SCROLLBACK_VISUAL will be used in place of VISUAL]],
-      [[# for other scenarios that are not editing the command-line. For example, C-xC-e]],
-      [[# will edit the current command-line in kitty-scrollback.nvim and pressing v in]],
-      [[# less will open the file in $KITTY_SCROLLBACK_VISUAL (defaults to nvim if not]],
-      [[# defined)]],
-      [[export KITTY_SCROLLBACK_VISUAL='nvim']],
-      [[export VISUAL=']] .. kitty_scrollback_edit_command_line_bash .. [[']],
-      [[# [optional] pass arguments to kitty-scrollback.nvim in command-line editing mode]],
-      [[# by using the environment variable KITTY_SCROLLBACK_NVIM_EDIT_ARGS]],
-      [[# export KITTY_SCROLLBACK_NVIM_EDIT_ARGS='']],
-      [[]],
-      [[# [optional] customize your readline config (e.g., ~/.inputrc) ]],
-      [[# default mapping in vi mode]],
-      [[set keymap vi-command]],
-      [["v": vi-edit-and-execute-command]],
-      [[]],
-      [[# default mapping in emacs mode]],
-      [[set keymap emacs]],
-      [["\C-x\C-e": edit-and-execute-command]],
-      [[]],
-    },
-    fish = {
-      [[# add the following function and bindings to your fish config]],
-      [[# recommended location: ~/.config/fish/conf.d/kitty_scrollback_nvim.fish]],
-      [[]],
-      [[if not status is-interactive]],
-      [[    return]],
-      [[end]],
-      [[]],
-      [[function kitty_scrollback_edit_command_buffer]],
-      [[  set --local --export VISUAL ']] .. kitty_scrollback_edit_command_line .. [[']],
-      [[  edit_command_buffer]],
-      [[  commandline '']],
-      [[end]],
-      [[]],
-      [[bind --mode default \ee kitty_scrollback_edit_command_buffer]],
-      [[bind --mode default \ev kitty_scrollback_edit_command_buffer]],
-      [[]],
-      [[bind --mode visual \ee kitty_scrollback_edit_command_buffer]],
-      [[bind --mode visual \ev kitty_scrollback_edit_command_buffer]],
-      [[]],
-      [[bind --mode insert \ee kitty_scrollback_edit_command_buffer]],
-      [[bind --mode insert \ev kitty_scrollback_edit_command_buffer]],
-      [[]],
-      [[# [optional] pass arguments to kitty-scrollback.nvim in command-line editing mode]],
-      [[# by using the environment variable KITTY_SCROLLBACK_NVIM_EDIT_ARGS]],
-      [[# set --global --export KITTY_SCROLLBACK_NVIM_EDIT_ARGS '']],
-      [[]],
-    },
-    zsh = {
-      [[# IMPORTANT: kitty-scrollback.nvim only supports zsh 5.9 or greater for command-line editing,]],
-      [[# please check your version by running: zsh --version]],
-      [[]],
-      [[# add the following environment variables to your zsh config (e.g., ~/.zshrc)]],
-      [[]],
-      [[autoload -Uz edit-command-line]],
-      [[zle -N edit-command-line]],
-      [[]],
-      [[function kitty_scrollback_edit_command_line() { ]],
-      [[  local VISUAL=']] .. kitty_scrollback_edit_command_line .. [[']],
-      [[  zle edit-command-line]],
-      [[  zle kill-whole-line]],
-      [[}]],
-      [[zle -N kitty_scrollback_edit_command_line]],
-      [[]],
-      [[bindkey '^x^e' kitty_scrollback_edit_command_line]],
-      [[]],
-      [[# [optional] pass arguments to kitty-scrollback.nvim in command-line editing mode]],
-      [[# by using the environment variable KITTY_SCROLLBACK_NVIM_EDIT_ARGS]],
-      [[# export KITTY_SCROLLBACK_NVIM_EDIT_ARGS='']],
-      [[]],
-    },
-  }
-
-  local config = configs[shell]
-  if not config then
-    vim.notify('no config found for: ' .. shell, vim.log.levels.ERROR, {})
-    return
-  end
-
-  local bufid = vim.api.nvim_create_buf(true, true)
-  vim.api.nvim_set_option_value('filetype', shell or '', {
-    buf = bufid,
-  })
-  vim.api.nvim_set_current_buf(bufid)
-  vim.api.nvim_buf_set_lines(bufid, 0, -1, false, config)
-
-  if #vim.api.nvim_list_uis() == 0 then -- if nvim is running in headless mode
-    for _, line in pairs(config) do
       vim.print(line)
     end
     M.quit_all()

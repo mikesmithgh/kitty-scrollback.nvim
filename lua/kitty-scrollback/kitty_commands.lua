@@ -34,13 +34,6 @@ local function get_scrollback_cmd(get_text_args)
     .. [[-e 's/$/\x1b[0m/g']] -- append all lines with reset to avoid unintended colors
   local flush_stdout_cmd = p.kitty_data.kitty_path .. [[ +runpy 'sys.stdout.flush()']]
   local full_cmd = scrollback_cmd .. ' | ' .. sed_cmd .. ' && ' .. flush_stdout_cmd
-  if vim.fn.has('nvim-0.12') == 0 then
-    -- workaround to remove [Process exited] message in prior versions of nvim
-    -- start to set title but do not complete see https://github.com/kovidgoyal/kitty/issues/719#issuecomment-952039731
-    local start_set_title_cmd = 'printf "\x1b]2;"'
-    full_cmd = full_cmd .. ' && ' .. start_set_title_cmd
-  end
-
   return scrollback_cmd, full_cmd
 end
 
@@ -54,8 +47,6 @@ local function defer_resize_term(min_cols)
   end
   return orig_columns
 end
-
-M.open_term_command = vim.fn.has('nvim-0.11') == 0 and 'termopen' or 'jobstart'
 
 ---@param get_text_opts KsbKittyGetTextArguments
 ---@param on_exit_cb function
@@ -75,8 +66,9 @@ M.get_text_term = function(get_text_opts, on_exit_cb)
   -- set the shell used to sh to avoid imcompatabiliies with other shells (e.g., nushell, fish, etc)
   vim.o.shell = 'sh'
 
-  local open_term_fn = vim.fn[M.open_term_command]
+  local open_term_fn = vim.fn.jobstart
   local open_term_options = {
+    term = true,
     stdout_buffered = true,
     stderr_buffered = true,
     on_stdout = function(_, data)
@@ -141,10 +133,6 @@ M.get_text_term = function(get_text_opts, on_exit_cb)
       end
     end,
   }
-  if M.open_term_command == 'jobstart' then
-    open_term_options.term = true
-  end
-
   local success, error = pcall(open_term_fn, full_cmd, open_term_options)
   if not success then
     ksb_util.display_cmd_error(full_cmd, {
@@ -167,7 +155,6 @@ M.send_lines_to_kitty_and_quit = function(lines, execute_command)
     end, lines),
     '\r'
   )
-  cmd_str = cmd_str
 
   ksb_util.system_handle_error({
     p.kitty_data.kitty_path,
@@ -196,11 +183,6 @@ M.send_lines_to_kitty_and_quit = function(lines, execute_command)
   }, error_header)
 
   ksb_util.quitall()
-end
-
-M.send_paste_buffer_text_to_kitty_and_quit = function(execute_command)
-  local paste_buffer_lines = vim.api.nvim_buf_get_lines(p.paste_bufid, 0, -1, false)
-  M.send_lines_to_kitty_and_quit(paste_buffer_lines, execute_command)
 end
 
 M.list_kitty_windows = function()

@@ -10,7 +10,7 @@ Navigate your [Kitty](https://sw.kovidgoyal.net/kitty/) scrollback buffer to qui
 
 <!-- panvimdoc-ignore-start -->
 
-[![neovim: v0.10+](https://img.shields.io/static/v1?style=flat-square&label=neovim&message=v0.10%2b&logo=neovim&labelColor=282828&logoColor=8faa80&color=414b32)](https://neovim.io/)
+[![neovim: v0.12+](https://img.shields.io/static/v1?style=flat-square&label=neovim&message=v0.12%2b&logo=neovim&labelColor=282828&logoColor=8faa80&color=414b32)](https://neovim.io/)
 [![kitty v0.43.0+](https://img.shields.io/badge/v0.43.0%2B-352217?style=flat-square&logo=data%3Aimage%2Fjpeg%3Bbase64%2C%2F9j%2F4AAQSkZJRgABAQAAAQABAAD%2F4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb%2F2wBDACodICUgGiolIiUvLSoyP2lEPzo6P4FcYUxpmYagnpaGk5GovfLNqLPltZGT0v%2FV5fr%2F%2F%2F%2F%2Fo8v%2F%2F%2F%2F%2F%2F%2FL%2F%2F%2F%2F%2F2wBDAS0vLz83P3xERHz%2FrpOu%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2F%2FwAARCAEAAQADASIAAhEBAxEB%2F8QAGgABAAMBAQEAAAAAAAAAAAAAAAECAwQFBv%2FEAC8QAQACAQIEAgkFAQEAAAAAAAABAgMEERIhMVFBYQUTFCIyUnGRoUJTgZLB4SP%2FxAAXAQEBAQEAAAAAAAAAAAAAAAAAAQID%2F8QAGxEBAQEBAQEBAQAAAAAAAAAAAAERAhIhMUH%2F2gAMAwEAAhEDEQA%2FAPHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHXix1ikTtG8rzWs9ax9mfTXlwjrtgpPht9GVtPaPhnddieaxCYmJ2mNhUAiJmdojdpXBefCI%2BppjMbxpu9vwt7NXvKbF81zDp9mr3lWdN2t%2BDYeawGlsF48In6M5iYnnEwupgBETM7RG4A2rp7T8U7NK4KR4b%2FVNi%2Ba5R2xSsdKx9lcuOs0mdoiYhPS%2BXIA0yAAAAAAAAAA7MU746z5LsNNb3Zr2bud%2FXSfgAiotWLRtaN2UaesTvO8x2bC6YiIiI2iNkggAAAAImImNpjdIDGdPWZ3jeI7Na1isbVjZIumACAplnbHafJdhqbbVivdZ%2BpfxzgOjmAAAAAABtunhnsCBPDPZALY7cF4n7u1wOnT5N68M9Y6M9RrmtgGGwAATFLW%2BGsz9IJiYnaYmPqCAAAAAiJmdoiZnyWml6xvNbR9YBUAAABx5b8eSZ8PBvnvw02jrLlb5jHV%2FgCeGezTKBPDPZG2wAAAJisgg3nutwx3TwwmrisWlaJiUcMI4T4fUzWCsTF4267o3mq1bc%2FMHYKY78Uea7DoPQ02krWItkje3afBzaOkX1Fd%2Bkc3qNcxnqit6VvG16xMeaMlprtELVneIknUtxh5uq03qZ4q86T%2BHO9jNSMmK1Z8YeOlmOnN0b6XTzmtvblSOvmwevgpFMNKx25kmnVxalK442pWIjyWRadqzKuO02336r6kuObDU6St4m2ONrdo6S87o9t5mtpFNRO36o3Oo3zXOCmTJFeUdWWnNliZy23RFY8VrW57zzlTebNua0zEKzaThTwwfD6rvPcX4YRwx3NMVEzWUKgAALRXunesdk1cU3nunilbihpSsTG8gzj3vCUxXhtE7dJbgqs0%2FXjlpS3FXdTaazvX7d167Tzjlv1ZrUdWhtFdRG%2FjGz03iRMxMTHKYepp9RXNXaZ2v4wvNZ6i2X4o%2Bi%2BP4ILVi3VPKI7RDM5s6tZRktFMdrT4Ru8Z16zUxf8A86TvXxnu5F6rfMHsYrRfFW0eMPHdWj1MY%2FcvPuz0nsc06mu7J8CuLrLTlaO8SitYrHJLzb3Kws83X2i2o2j9MbOzUaiuGve3hDy7TNrTaZ3mectdVrmKZL8Fd%2FsypT9eWf4a2iN4tPPbpCm02ne327JGqyvXjvNoidlZ93wl0DWMuXilG89296REbwz4oEUF96yiax4GmKgKgAAtjpxz5Kt8HwT9QXisVjlCQRQAAAF6zunp0YZbzSu8TtLL12T5vwnlr09GuqzVjaMk%2FwA81b5smT47zMdnB67J834PXZPm%2FBlNjsb10ma0b8G31l5sZ8kTvFua%2Ftup%2Fev9zyXp3zpM0fo3%2BksJiYnaY2mHP7bqf3r%2FAHUnPlmZmbzMz4nlJ07qZsmP4LzEdl51Wa0bTkn%2BOTzfXZPm%2FB67J834Mq%2Bo7JmZneecomdnJ67J834a4rzeJ4p3lPJ6XmdwGkABBW1K26wsA5r0mk%2BSrfP8H8sFQAAAAXx34J59JUAdUTExyndLkImYneBddYyrm5e9H2JzRtyj7g0m0R1mIVnLWPHdzzMzO89QNTe03neUAIAAAAAAAAJpaazvCAHRXLWevJaLRPSYlykTMTvAuusZVzRt70fYtm5e7H3BqiZiOs7OWZmZ3nqBq%2BS%2FHPLpCgCAAAAAAAAAAAALY8d8s7Y6WtPlCLVtS01tExMdYl6vobJj4L4%2BUZN9%2FrDp12jrqqbxtGSOk%2F5IPAFslLY7zS8TFo6xKoAAAAAAAAAAAAAAAAAAAAAAAAAAAAJpa1LRaszFo6TD3dBra6mvDfaMsdY7vBTW1qWi1ZmLR0mAe9rtHXVU3jaMkdJ%2FyXhZKWx3ml4mLR1h7eg1tdTXhvtGWOsd1tdo66qm8bRkjpP%2BSDwBOSlsd5peJi0dYQAAAAAAAAAAAAAAAAAAAAAAAAAAAACa2tS0WrMxaOkw93QayNVThtyyVjn5%2BbxcGG%2BoyxTHG8z%2BHv6XTU02Phrzmetu4M9fo66jHNo5ZKxynv5PAex6S10Y4nDine88rT2eOAAAAAAAAAAAAAAAAAAAAAAAAAAA0wYb6jLFMcbzP4MGG%2BoyxTHG8z%2BHv6XTU02Lhpzmetu4Gl01NNj4a85nrbu5fSOv9VE4sM%2B%2F4z8v%2FT0jr%2FVb4sM%2B%2FwCNvl%2F68br1A6zzAAF64ct43pjvaO8VmU%2BzZ%2F2cn9ZBmNfZs%2F7OT%2Bsns2f9nJ%2FWQZDT2bP%2Bzk%2FrKLYctI3vjvWO81mAUAAAAAAAAAAAAAAAAAAAB6vobJirjvWZiMkzvz8YX9IekIxxOLBaJvPW0eDxwDr1AAI68%2BgA%2BmwXx2xVnFMTXblsu%2BWAfVIfLAPqVM18dMVpyzEV257vmQCevIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH%2F9k%3D&label=kitty&labelColor=282828)](https://sw.kovidgoyal.net/kitty/)
 [![semantic-release: angular](https://img.shields.io/static/v1?style=flat-square&label=semantic-release&message=angular&logo=semantic-release&labelColor=282828&logoColor=d8869b&color=8f3f71)](https://github.com/semantic-release/semantic-release)
 [![test status](https://img.shields.io/github/actions/workflow/status/mikesmithgh/kitty-scrollback.nvim/tests.yml?style=flat-square&logo=github&logoColor=c7c7c7&label=tests&labelColor=282828&event=push)](https://github.com/mikesmithgh/kitty-scrollback.nvim/actions/workflows/tests.yml?query=event%3Apush)
@@ -53,7 +53,6 @@ Navigate your [Kitty](https://sw.kovidgoyal.net/kitty/) scrollback buffer to qui
 - ⌨️ [Keymaps](#%EF%B8%8F-keymaps)
 - 🪛 [Optional Setup](#-optional-setup)
   - [fzf-lua integration](#fzf-lua-integration)
-  - [Command-line editing](#command-line-editing)
 - 👏 [Recommendations](#-recommendations)
 - 🤝 [Acknowledgements](#-acknowledgements)
 - 🐶 [Alternatives](#-alternatives)
@@ -133,61 +132,6 @@ Navigate your [Kitty](https://sw.kovidgoyal.net/kitty/) scrollback buffer to qui
 
 </details>
 
-<details> 
-<summary>😸 Modify and send content from paste window to Kitty</summary>
-  
-<!-- panvimdoc-ignore-start -->
-
-![kitty_scrollback_screencapture_02_should_paste_paste_window_text_to_kitty.gif](https://github.com/mikesmithgh/kitty-scrollback.nvim/wiki/assets/kitty_scrollback_screencapture_02_should_paste_paste_window_text_to_kitty.gif)
-
-<!-- panvimdoc-ignore-end -->
-
-- Open Kitty's scrollback history (default mapping `<C-S-h>`)
-- Search backward for a pattern in Neovim `?{pattern}<CR>`
-- Enter Visual mode `v` and select desired text
-- Copy selection to the paste window in `kitty-scrollback.nvim` for further edits
-    - Alternatively, you could just enter Insert mode (`i` or `a`) to open an empty floating window (similar to `<C-x><C-e>` in Bash)
-- Modify the content in the paste window
-- Paste the content of the paste window to Kitty (default mapping `<S-CR>`)
-- `kitty-scrollback.nvim` automatically closes and pastes the contents for further editing
-
-</details>
-
-<details> 
-<summary>😼 Modify and execute content from paste window to Kitty</summary>
-  
-<!-- panvimdoc-ignore-start -->
-
-![kitty_scrollback_screencapture_04_should_execute_paste_window_text_in_kitty.gif](https://github.com/mikesmithgh/kitty-scrollback.nvim/wiki/assets/kitty_scrollback_screencapture_04_should_execute_paste_window_text_in_kitty.gif)
-
-<!-- panvimdoc-ignore-end -->
-
-- Open Kitty's scrollback history (default mapping `<C-S-h>`)
-- Search backward for a pattern in Neovim `?{pattern}<CR>`
-- Enter Visual mode `v` and select desired text
-- Copy selection to the paste window in `kitty-scrollback.nvim` for further edits
-    - Alternatively, you could just enter Insert mode (`i` or `a`) to open an empty floating window (similar to `<C-x><C-e>` in Bash)
-- Modify the content in the paste window
-- Execute the content of the paste window in Kitty (default mapping `<C-CR>`)
-- `kitty-scrollback.nvim` automatically closes and executes the content of the paste window
-
-</details>
-<details> 
-<summary>😹 Edit the current command line (bash, fish, or zsh)</summary>
-
-https://github.com/user-attachments/assets/6b4f177f-34c2-4ce7-9adb-15e0d3e19498
-
-This requires extra steps to setup. See optional [Command-line editing setup](#command-line-editing).
-  
-- Start typing a command in your shell
-- Open the current command line in kitty-scrollback.nvim with the following keybind
-  - bash: `<C-x><C-e>`
-  - fish: `<M-e>` or `<M-v>` (where `M` is the alt key)
-  - zsh: `<C-x><C-e>`
-- Modify the command and do any additional operations that you typically would perform in kitty-scrollback.nvim
-
-</details>
-
 ## ⛓️‍💥 Breaking Changes Migration Steps
 
 > [!IMPORTANT]\
@@ -206,6 +150,23 @@ This requires extra steps to setup. See optional [Command-line editing setup](#c
 If you have any problems or questions migrating to a newer version of kitty-scrollback.nvim, please open an 
 [issue](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues) or
 [discussion](https://github.com/mikesmithgh/kitty-scrollback.nvim/discussions).
+
+- kitty-scrollback.nvim v10.0.0 removed the paste window and command-line editing, and requires Neovim 0.12 or greater.
+
+  - Visual mode `<S-CR>` (paste) and `<C-CR>` (execute) still send a selection to Kitty.
+  - Entering Insert mode (`i` or `a`) in the scrollback buffer no longer does anything.
+  - Yanking to the unnamed register (e.g., `y`) just yanks inside Neovim instead of opening the paste window.
+  - Remove the `paste_window` option and the `callbacks.after_paste_window_ready` callback from your configuration.
+  - Remove the `KittyScrollbackNvimPasteWin*` highlight overrides, and any mappings to `<Plug>(KsbExecuteCmd)`,
+    `<Plug>(KsbPasteCmd)` or `<Plug>(KsbToggleFooter)`.
+  - Remove the `KittyScrollbackGenerateCommandLineEditing` command from your plugin manager configuration and
+    remove the command-line editing setup (`edit_command_line.sh`, `edit_command_line.bash`, `KITTY_SCROLLBACK_VISUAL`,
+    and `KITTY_SCROLLBACK_NVIM_EDIT_ARGS`) from your shell configuration.
+
+  If you depend on the paste window or command-line editing, or are using a version of Neovim older than 0.12 and
+  cannot upgrade, then you can still use tag v9.3.1 of kitty-scrollback.nvim.
+
+  See https://github.com/mikesmithgh/kitty-scrollback.nvim/releases/tag/v9.3.1
 
 - kitty-scrollback.nvim v9.0.0 dropped experimental support for tmux.
 
@@ -230,7 +191,7 @@ If you have any problems or questions migrating to a newer version of kitty-scro
 
 ## 📚 Prerequisites
 
-- Neovim [v0.10+](https://github.com/neovim/neovim/releases)
+- Neovim [v0.12+](https://github.com/neovim/neovim/releases)
 - Kitty [v0.43.0+](https://github.com/kovidgoyal/kitty/releases)
 
 ## 🏃 Quickstart
@@ -257,7 +218,7 @@ sh -c "$(curl -s https://raw.githubusercontent.com/mikesmithgh/kitty-scrollback.
     'mikesmithgh/kitty-scrollback.nvim',
     enabled = true,
     lazy = true,
-    cmd = { 'KittyScrollbackGenerateKittens', 'KittyScrollbackCheckHealth', 'KittyScrollbackGenerateCommandLineEditing' },
+    cmd = { 'KittyScrollbackGenerateKittens', 'KittyScrollbackCheckHealth' },
     event = { 'User KittyScrollbackLaunch' },
     -- version = '*', -- latest stable version, may have breaking changes if major version changed
     -- version = '^6.0.0', -- pin major version, include fixes and features that do not have breaking changes
@@ -277,7 +238,7 @@ sh -c "$(curl -s https://raw.githubusercontent.com/mikesmithgh/kitty-scrollback.
     'mikesmithgh/kitty-scrollback.nvim',
     disable = false,
     opt = true,
-    cmd = { 'KittyScrollbackGenerateKittens', 'KittyScrollbackCheckHealth', 'KittyScrollbackGenerateCommandLineEditing' },
+    cmd = { 'KittyScrollbackGenerateKittens', 'KittyScrollbackCheckHealth' },
     event = { 'User KittyScrollbackLaunch' },
     -- tag = '*', -- latest stable version, may have breaking changes if major version changed
     -- tag = 'v6.0.0', -- pin specific tag
@@ -546,8 +507,6 @@ The configuration precedence is `default` > `global` > `builtin` > `user` where 
     after_launch = nil,
     -- fun(kitty_data: KsbKittyData, opts: KsbOpts)?  callback executed after scrollback buffer is loaded and cursor is positioned
     after_ready = nil,
-    -- fun(paste_window_data: KsbPasteWindowData, kitty_data: KsbKittyData, opts: KsbOpts)? callback executed after the paste window is opened or resized
-    after_paste_window_ready = nil,
   },
   -- boolean? if true, enabled all default keymaps
   keymaps_enabled = true,
@@ -567,12 +526,6 @@ The configuration precedence is `default` > `global` > `builtin` > `user` where 
     KittyScrollbackNvimStatusWinKittyIcon = {},
     -- table? status window vim icon highlight group
     KittyScrollbackNvimStatusWinNvimIcon = {},
-    -- table? paste window Normal highlight group
-    KittyScrollbackNvimPasteWinNormal = {},
-    -- table? paste window FloatBorder highlight group
-    KittyScrollbackNvimPasteWinFloatBorder = {},
-    -- table? paste window FloatTitle highlight group
-    KittyScrollbackNvimPasteWinFloatTitle = {},
     -- table? scrollback buffer window Visual selection highlight group
     KittyScrollbackNvimVisual = {},
     -- table? scrollback buffer window Normal highlight group
@@ -599,26 +552,6 @@ The configuration precedence is `default` > `global` > `builtin` > `user` where 
       -- string nvim status window icon
       nvim = '', -- variants  |  |  | 
     },
-  },
-
-  -- KsbPasteWindowOpts? options for paste window that sends commands to Kitty
-  paste_window = {
-    --- BoolOrFn? If true, use Normal highlight group. If false, use NormalFloat
-    highlight_as_normal_win = nil,
-    -- string? The filetype of the paste window. If nil, use the shell that is configured for kitty
-    filetype = nil,
-    -- boolean? If true, hide mappings in the footer when the paste window is initially opened
-    hide_footer = false,
-    -- integer? The winblend setting of the window, see :help winblend
-    winblend = 0,
-    -- KsbWinOptsOverride? Paste float window overrides, see nvim_open_win() for configuration
-    winopts_overrides = nil,
-    -- KsbFooterWinOptsOverride? Paste footer window overrides, see nvim_open_win() for configuration
-    footer_winopts_overrides = nil,
-    -- string? register used during yanks to paste window, see :h registers
-    yank_register = '',
-    -- boolean? If true, the yank_register copies content to the paste window. If false, disable yank to paste window
-    yank_register_enabled = true,
   },
 
   -- KsbKittyGetText? options passed to get-text when reading scrollback buffer, see kitty @ get-text --help
@@ -763,7 +696,7 @@ require("lazy").setup({
   "mikesmithgh/kitty-scrollback.nvim",
   enabled = true,
   lazy = true,
-  cmd = { 'KittyScrollbackGenerateKittens', 'KittyScrollbackCheckHealth', 'KittyScrollbackGenerateCommandLineEditing' },
+  cmd = { 'KittyScrollbackGenerateKittens', 'KittyScrollbackCheckHealth' },
   event = { "User KittyScrollbackLaunch" },
   config = function()
     require("kitty-scrollback").setup({
@@ -841,19 +774,15 @@ The API is available via the `kitty-scrollback.api` module. e.g., `require('kitt
 | :-------------------------------------------------- | :------------------------------------------------------------ | :------------------------------------------------------------------------------------------------ |
 | `:KittyScrollbackGenerateKittens [generate_modes]`  | `generate_kittens(table<string\|'commands'\|'maps'>)?`        | Generate Kitten commands used as reference for configuring `kitty.conf`                           |
 | `:KittyScrollbackCheckHealth`                       | `checkhealth()`                                               | Run `:checkhealth kitty-scrollback` in the context of Kitty                                       |
-| `:KittyScrollbackGenerateCommandLineEditing`        | `generate_command_line_editing(string\|'bash'\|'fish'\|'zsh)` | Generate command-line editing commands used as reference for configuring `bash`, `fish`, or `zsh` |
 
 ## ⌨️ Keymaps
 The API is available via the `kitty-scrollback.api` module. e.g., `require('kitty-scrollback.api')`
 
 | `<Plug>` Mapping              | Default Mapping | Mode  | API                        | Description                                                                             |
 | ----------------------------- | --------------- | ----- | -------------------------- | --------------------------------------------------------------------------------------- |
-| `<Plug>(KsbExecuteCmd)`       | `<C-CR>`        | n,i   | `execute_command()`        | Execute the contents of the paste window in Kitty                                       |
-| `<Plug>(KsbPasteCmd)`         | `<S-CR>`        | n,i   | `paste_command()`          | Paste the contents of the paste window to Kitty without executing                       |
 | `<Plug>(KsbExecuteVisualCmd)` | `<C-CR>`        | v     | `execute_visual_command()` | Execute the contents of visual selection in Kitty                                       |
 | `<Plug>(KsbPasteVisualCmd)`   | `<S-CR>`        | v     | `paste_visual_command()`   | Paste the contents of visual selection to Kitty without executing                       |
-| `<Plug>(KsbToggleFooter)`     | `g?`            | n     | `toggle_footer()`          | Toggle the paste window footer that displays mappings                                   |
-| `<Plug>(KsbCloseOrQuitAll)`   | `q`             | n     | `close_or_quit_all()`      | If the current buffer is the paste buffer, then close the window. Otherwise quit Neovim |
+| `<Plug>(KsbCloseOrQuitAll)`   | `q`             | n     | `close_or_quit_all()`      | If the current buffer is the scrollback buffer, then quit Neovim                        |
 | `<Plug>(KsbQuitAll)`          | `<C-c>`         | n,i,t | `quit_all()`               | Quit Neovim                                                                             |
 | `<Plug>(KsbVisualYankLine)`   | `<Leader>Y`     | v     |                            | Maps to `"+Y`                                                                           |
 | `<Plug>(KsbVisualYank)`       | `<Leader>y`     | v     |                            | Maps to `"+y`                                                                           |
@@ -881,177 +810,6 @@ require('kitty-scrollback').setup({
 
 https://github.com/user-attachments/assets/aa747e5b-e449-4e38-98ec-2b6144e8ae0b
 
-### Command-line editing
-
-> [!NOTE]  
-> Command-line editing is only supported for `bash`, `fish`, or `zsh`
->
-> Only `zsh` version 5.9 or greater is supported by kitty-scrollback.nvim for command-line editing. If you are using `zsh`,
-> please confirm you have a compatible version by running `zsh --version`
-
-Generate the configuration and add it to the appropriate location. The comments in the configuration will provide
-additional setup instructions. `KittyScrollbackGenerateCommandLineEditing` requires one parameter, either `bash`, `fish`, or `zsh`.
-  ```sh
-  nvim --headless +'KittyScrollbackGenerateCommandLineEditing <shell>' # replace <shell> with bash, fish, or zsh
-  ```
-
-The generated configuration will mention the environment variable `KITTY_SCROLLBACK_NVIM_EDIT_ARGS`. This can be used to pass arguments to kitty-scrollback.nvim in command-line editing mode.
-This allows [Kitten Arguments](#kitten-arguments) setup specific to opening kitty-scrollback.nvim in command-line editing mode
-that you may want to configure differently than your standard kitty-scrollback.nvim setup.
-
-#### Example setups
-<details> 
-<summary>bash</summary>
- 
-- Run `nvim --headless +'KittyScrollbackGenerateCommandLineEditing bash'`. You should see similar output to the following:
-
-```bash
-
-# add the following environment variables to your bash config (e.g., ~/.bashrc)
-# the editor defined in KITTY_SCROLLBACK_VISUAL will be used in place of VISUAL
-# for other scenarios that are not editing the command-line. For example, C-xC-e
-# will edit the current command-line in kitty-scrollback.nvim and pressing v in
-# less will open the file in $KITTY_SCROLLBACK_VISUAL (defaults to nvim if not
-# defined)
-export KITTY_SCROLLBACK_VISUAL='nvim'
-export VISUAL='~/.local/share/nvim/lazy/kitty-scrollback.nvim/scripts/edit_command_line.bash'
-
-# [optional] pass arguments to kitty-scrollback.nvim in command-line editing mode
-# by using the environment variable KITTY_SCROLLBACK_NVIM_EDIT_ARGS
-# export KITTY_SCROLLBACK_NVIM_EDIT_ARGS=''
-
-# [optional] customize your readline config (e.g., ~/.inputrc) 
-# default mapping in vi mode
-set keymap vi-command
-"v": vi-edit-and-execute-command
-
-# default mapping in emacs mode
-set keymap emacs
-"\C-x\C-e": edit-and-execute-command
-```
-- In this case, I will use the default mappings and not make any changes to `~/.inputrc`. Open, 
-`~/.bashrc` and add the following:
-```bash
-# ~/.bashrc
-export VISUAL='~/.local/share/nvim/lazy/kitty-scrollback.nvim/scripts/edit_command_line.bash'
-```
-- Close and reopen your `bash` shell
-- Enter a command and press `<C-x><C-e>`, you should now be editing your command line with kitty-scrollback.nvim!
-
-Since this configuration is making use of the `VISUAL` environment variable. The environment variable `KITTY_SCROLLBACK_VISUAL` 
-can be used for cases where programs open `VISUAL` that do not involve command-line editing. By default, if `KITTY_SCROLLBACK_VISUAL`
-is not set, it will default to `nvim`. For example, if you open a file with `less` and press `v` to open the file with the `VISUAL`
-editor, it will open in the command defined in `KITTY_SCROLLBACK_VISUAL`. So, in this case open in `nvim` as you typically would expect. 
-  
-</details>
-<details> 
-<summary>fish</summary>
- 
-- Run `nvim --headless +'KittyScrollbackGenerateCommandLineEditing fish'`. You should see similar output to the following:
-
-```fish
-
-# add the following function and bindings to your fish config
-# recommended location: ~/.config/fish/conf.d/kitty_scrollback_nvim.fish
-
-if not status is-interactive
-    return
-end
-
-function kitty_scrollback_edit_command_buffer
-    set --local --export VISUAL ~/.local/share/nvim/lazy/kitty-scrollback.nvim/scripts/edit_command_line.sh
-    edit_command_buffer
-    commandline ''
-end
-
-bind --mode default \ee kitty_scrollback_edit_command_buffer
-bind --mode default \ev kitty_scrollback_edit_command_buffer
-
-bind --mode visual \ee kitty_scrollback_edit_command_buffer
-bind --mode visual \ev kitty_scrollback_edit_command_buffer
-
-bind --mode insert \ee kitty_scrollback_edit_command_buffer
-bind --mode insert \ev kitty_scrollback_edit_command_buffer
-
-# [optional] pass arguments to kitty-scrollback.nvim in command-line editing mode
-# by using the environment variable KITTY_SCROLLBACK_NVIM_EDIT_ARGS
-# set --global --export KITTY_SCROLLBACK_NVIM_EDIT_ARGS ''
-```
-
-- In this case, I will map `<M-e>` to use kitty-scrollback.nvim and keep `<M-v>` with the default mappings. Open
-`~/.config/fish/conf.d/kitty_scrollback_nvim.fish` and add the following:
-
-```fish
-# ~/.config/fish/conf.d/kitty_scrollback_nvim.fish 
-
-if not status is-interactive
-    return
-end
-
-function kitty_scrollback_edit_command_buffer
-    set --local --export VISUAL ~/.local/share/nvim/lazy/kitty-scrollback.nvim/scripts/edit_command_line.sh
-    edit_command_buffer
-    commandline ''
-end
-
-bind --mode default \ee kitty_scrollback_edit_command_buffer
-bind --mode visual \ee kitty_scrollback_edit_command_buffer
-bind --mode insert \ee kitty_scrollback_edit_command_buffer
-```
-- Close and reopen your `fish` shell
-- Enter a command and press `<M-e>` (where `M` is the alt key), you should now be editing your command line with kitty-scrollback.nvim!
-
-Since this example configuration is not rebinding `\ev`. You can still press `<M-v>` (where `M` is the alt key), to open then
-command-line buffer in the editor defined in the `VISUAL` environment variable. This gives you some extra flexibility in the fish shell!
-  
-</details>
-<details> 
-<summary>zsh</summary>
- 
-- Run `nvim --headless +'KittyScrollbackGenerateCommandLineEditing zsh'`. You should see similar output to the following:
-
-```zsh
-# IMPORTANT: kitty-scrollback.nvim only supports zsh 5.9 or greater for command-line editing,
-# please check your version by running: zsh --version
-
-# add the following environment variables to your zsh config (e.g., ~/.zshrc)
-
-autoload -Uz edit-command-line
-zle -N edit-command-line
-
-function kitty_scrollback_edit_command_line() { 
-  local VISUAL='~/.local/share/nvim/lazy/kitty-scrollback.nvim/scripts/edit_command_line.sh'
-  zle edit-command-line
-  zle kill-whole-line
-}
-zle -N kitty_scrollback_edit_command_line
-
-bindkey '^x^e' kitty_scrollback_edit_command_line
-
-# [optional] pass arguments to kitty-scrollback.nvim in command-line editing mode
-# by using the environment variable KITTY_SCROLLBACK_NVIM_EDIT_ARGS
-# export KITTY_SCROLLBACK_NVIM_EDIT_ARGS=''
-```
-- Open `~/.zshrc` and add the following:
-```zsh
-# ~/.zshrc
-autoload -Uz edit-command-line
-zle -N edit-command-line
-
-function kitty_scrollback_edit_command_line() { 
-  local VISUAL='~/.local/share/nvim/lazy/kitty-scrollback.nvim/scripts/edit_command_line.sh'
-  zle edit-command-line
-  zle kill-whole-line
-}
-zle -N kitty_scrollback_edit_command_line
-
-bindkey '^x^e' kitty_scrollback_edit_command_line
-```
-- Close and reopen your `zsh` shell
-- Enter a command and press `<C-x><C-e>`, you should now be editing your command line with kitty-scrollback.nvim!
-
-</details>
-
 ## 👏 Recommendations
 
 - Check out my ⚡️ Lightning Talk @ Neovim Conf 2023 [Developing kitty-scrollback.nvim](https://youtu.be/9TINe0J9rNg?si=_ISKqAQVS2NCuSRF)!
@@ -1075,7 +833,7 @@ bindkey '^x^e' kitty_scrollback_edit_command_line
 - [kovidgoyal/kitty#6485 Vi mode for kitty](https://github.com/kovidgoyal/kitty/discussions/6485) - inspiration to leverage Neovim's terminal for the scrollback buffer
 - [tokyonight.nvim](https://github.com/folke/tokyonight.nvim) - referenced for color darkening, thank you folke!
 - [lazy.nvim](https://github.com/folke/lazy.nvim) - referenced for window sizing, thank you folke!
-- [fzf-lua](https://github.com/ibhagwan/fzf-lua) - quickstart `mini.sh` and inspiration/reference for displaying keymapping footer
+- [fzf-lua](https://github.com/ibhagwan/fzf-lua) - quickstart `mini.sh`
 - [panvimdoc](https://github.com/kdheepak/panvimdoc) - generating vimdocs from README
 - [lemmy-help](https://github.com/numToStr/lemmy-help) - generating vimdocs from Lua annotations
 - [bob](https://github.com/MordechaiHadad/bob) - easy Neovim version management to check backward compatibility
