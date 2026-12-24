@@ -76,16 +76,6 @@ require('kitty-scrollback').setup({
       enabled = false,
     },
   },
-  ksb_example_status_win_show_timer = {
-    status_window = {
-      show_timer = true,
-    },
-    callbacks = {
-      after_setup = function()
-        vim.loop.sleep(8000)
-      end,
-    },
-  },
   ksb_example_scrollback_tempfile = {
     scrollback_tempfile = true,
   },

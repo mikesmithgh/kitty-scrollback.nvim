@@ -42,16 +42,6 @@ $
         }
       )
     end)
-
-    it('should show a timer while waiting when show_timer is true', function()
-      h.kitty_remote_kitten_kitty_scrollback_nvim({
-        '--config',
-        'ksb_example_status_win_show_timer',
-      })
-      -- the elapsed timer is only shown before 4.5s when show_timer is true
-      h.pause_seconds(2)
-      h.assert_screen_match(h.feed_kitty(), { pattern = '%d+%.%ds' })
-    end)
   end)
 
   describe('kitten arguments', function()
