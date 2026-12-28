@@ -46,9 +46,12 @@ end
 ---The terminal job has already exited, so terminal mode is exited immediately. Neovim moves the
 ---cursor to the terminal cursor before TermEnter and again before TermLeave, so restore the last
 ---Normal mode view in TermLeave. Nothing is redrawn in between, so the cursor does not visibly move.
+---A cursor movement in the same command as startinsert (e.g., :30 | startinsert) is not preserved
+---because CursorMoved does not trigger before TermEnter.
 M.set_term_enter_autocmd = function(bufid)
   local group = vim.api.nvim_create_augroup('KittyScrollBackNvimTermEnter', { clear = true })
   local views = {} -- last Normal mode view of each window displaying the scrollback buffer
+  local last_view -- most recent of views, for windows that do not have a saved view yet
   local pending_view
 
   local function save_view()
@@ -56,11 +59,14 @@ M.set_term_enter_autocmd = function(bufid)
       vim.api.nvim_get_current_buf() == bufid
       and vim.api.nvim_get_mode().mode:sub(1, 1) == 'n'
     then
-      views[vim.api.nvim_get_current_win()] = vim.fn.winsaveview()
+      last_view = vim.fn.winsaveview()
+      views[vim.api.nvim_get_current_win()] = last_view
     end
   end
 
-  vim.api.nvim_create_autocmd({ 'CursorMoved', 'WinScrolled' }, {
+  -- CursorMoved has not triggered yet if terminal mode is entered as soon as a window is entered
+  -- (e.g., autocmd WinEnter term://* startinsert), so also save the view on WinEnter
+  vim.api.nvim_create_autocmd({ 'CursorMoved', 'WinScrolled', 'WinEnter' }, {
     group = group,
     callback = save_view,
   })
@@ -75,7 +81,7 @@ M.set_term_enter_autocmd = function(bufid)
     buffer = bufid,
     callback = function()
       -- the cursor has already moved to the terminal cursor, use the view saved before TermEnter
-      pending_view = views[vim.api.nvim_get_current_win()]
+      pending_view = views[vim.api.nvim_get_current_win()] or last_view
       vim.cmd.stopinsert()
     end,
   })
