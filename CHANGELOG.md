@@ -1,3 +1,15 @@
+# [10.0.0](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v9.3.1...v10.0.0) (2026-12-28)
+
+* feat!: remove paste window and command-line editing ([#379](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/379)) ([85cba4e](https://github.com/mikesmithgh/kitty-scrollback.nvim/commit/85cba4ee3245bd121f688cb492b790bc0e25ee22))
+
+### BREAKING CHANGES
+
+* the paste window and command-line editing have been
+  removed, along with the paste_window and after_paste_window_ready options,
+  the KittyScrollbackNvimPasteWin* highlights, the KsbExecuteCmd, KsbPasteCmd
+  and KsbToggleFooter mappings, and the KittyScrollbackGenerateCommandLineEditing
+  command. Neovim 0.12 or greater is required.
+
 ## [9.3.1](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v9.3.0...v9.3.1) (2026-09-23)
 
 
