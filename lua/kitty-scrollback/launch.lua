@@ -2,8 +2,6 @@
 
 ---@module 'kitty-scrollback.windows'
 local ksb_win
----@module 'kitty-scrollback.footer_win'
-local ksb_footer_win
 ---@module 'kitty-scrollback.highlights'
 local ksb_hl
 ---@module 'kitty-scrollback.api'
@@ -56,11 +54,6 @@ local M = {}
 ---@field kitty_loading_proc vim.SystemObj|nil the background launch of the kitty overlay loading window, the window is closed by matching a kitty user variable
 ---@field kitty_colors table
 ---@field kitty_data KsbKittyData
----@field paste_winid integer|nil the window ID of the paste window
----@field paste_bufid integer|nil the buffer ID of the paste window
----@field footer_winid integer|nil the window ID of the paste window footer
----@field footer_bufid integer|nil the buffer ID of the paste window footer
----@field pos table|nil
 local p = {}
 
 ---@type KsbOpts
@@ -147,11 +140,8 @@ local set_cursor_position = vim.schedule_wrap(function(d)
   local x = d.cursor_x - 1
   local y = d.cursor_y - 1 - tab_offset
   local scrolled_by = d.scrolled_by
-  local lines = d.lines - tab_offset
-  if vim.fn.has('nvim-0.12') == 1 then
-    -- nvim 0.12 introduced virtual text for the [Process exited] message which changes the cursor position by 1 line
-    lines = lines - 1
-  end
+  -- subtract 1 for the [Process exited] virtual text which changes the cursor position by 1 line
+  local lines = d.lines - tab_offset - 1
   if y < 0 then
     -- adjust when on first line of terminal
     lines = lines + math.abs(y)
@@ -184,14 +174,6 @@ local set_cursor_position = vim.schedule_wrap(function(d)
       bang = true,
     })
   end
-  p.pos = {
-    cursor_line = vim.fn.line('.'),
-    buf_last_line = vim.fn.line('$'),
-    win_first_line = vim.fn.line('w0'),
-    win_last_line = vim.fn.line('w$'),
-    col = x,
-  }
-
   vim.o.scrolloff = orig_scrolloff
   vim.o.laststatus = orig_laststatus
   vim.o.virtualedit = orig_virtualedit
@@ -201,7 +183,6 @@ local function load_requires()
   -- add to runtime to allow loading modules via require
   vim.opt.runtimepath:append(p.kitty_data.ksb_dir)
   ksb_win = require('kitty-scrollback.windows')
-  ksb_footer_win = require('kitty-scrollback.footer_win')
   ksb_hl = require('kitty-scrollback.highlights')
   ksb_api = require('kitty-scrollback.api')
   ksb_keymaps = require('kitty-scrollback.keymaps')
@@ -283,7 +264,6 @@ M.setup = function(kitty_data_str)
   ksb_util.setup(p, opts)
   ksb_kitty_cmds.setup(p, opts)
   ksb_win.setup(p, opts)
-  ksb_footer_win.setup(p, opts)
   ksb_autocmds.setup(p, opts)
   ksb_api.setup(p, opts)
   ksb_keymaps.setup(p, opts)
@@ -384,9 +364,7 @@ M.launch = function()
             [[- ERROR alternate file not found]],
             [[  `vim.fn.bufnr('#')` is ]]
               .. alternate_file_bufnr
-              .. [[. Most likely `]]
-              .. ksb_kitty_cmds.open_term_command
-              .. [[` failed. ]],
+              .. [[. Most likely `jobstart` failed. ]],
             [[  Please report the issue at https://github.com/mikesmithgh/kitty-scrollback.nvim/issues]],
             [[  and provide the `KittyScrollbackCheckHealth` report.]],
           })
@@ -423,22 +401,6 @@ M.launch = function()
           ksb_util.restore_and_redraw()
           vim.schedule(function()
             opts.callbacks.after_ready(p.kitty_data, opts)
-          end)
-        end
-        if ksb_util.command_line_editing_mode then
-          vim.schedule(function()
-            local input = ksb_util.command_line_editing_mode_input
-            if input == nil or input == '' then
-              vim.notify(
-                'kitty-scrollback.nvim: no input file found in environment variable KITTY_SCROLLBACK_NVIM_EDIT_INPUT',
-                vim.log.levels.ERROR,
-                {}
-              )
-            else
-              local input_lines = vim.fn.readfile(input)
-              ksb_win.open_paste_window(#input_lines == 1 and input_lines[1] == '')
-              vim.api.nvim_buf_set_lines(p.paste_bufid, 0, -1, false, input_lines)
-            end
           end)
         end
         ksb_api.close_kitty_loading_window()

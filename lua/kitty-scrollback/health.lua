@@ -1,6 +1,6 @@
 ---@mod kitty-scrollback.health
 local M = {
-  supported_nvim_version = 'nvim-0.10',
+  supported_nvim_version = 'nvim-0.12',
 }
 
 ---@type KsbPrivate
@@ -195,7 +195,7 @@ M.check_nvim_version = function()
     M.display_version_error()
     return false
   end
-  vim.health.start('kitty-scrollback: Neovim version 0.10+')
+  vim.health.start('kitty-scrollback: Neovim version 0.12+')
   local nvim_version = 'NVIM ' .. M.nvim_version()
   if vim.fn.has(M.supported_nvim_version) == 1 then
     vim.health.ok(nvim_version)
@@ -291,11 +291,9 @@ end
 ---@return KsbAdvice
 M.advice = {
   nvim_version = {
-    'Neovim version 0.10 or greater is required to work with kitty-scrollback.nvim. ',
-    'If you are using Neovim version 9.0 and cannot upgrade, then you can still use ',
-    'tag v6.4.0 of kitty-scrolback.nvim',
+    'Neovim version 0.12 or greater is required to work with kitty-scrollback.nvim. ',
     '',
-    'See https://github.com/mikesmithgh/kitty-scrollback.nvim/releases/tag/v6.4.0',
+    'See https://github.com/mikesmithgh/kitty-scrollback.nvim/releases/tag/v9.3.1',
   },
   kitty_version = {
     'Kitty version 0.43.0 or greater is required to work with kitty-scrollback.nvim.',

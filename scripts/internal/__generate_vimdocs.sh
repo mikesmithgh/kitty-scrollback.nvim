@@ -23,7 +23,7 @@ sed -E -e's/\[!(NOTE|WARNING|IMPORTANT)\].*/[!\1]\n>/Ig' -e 's/.*<summary>(.+)<\
 
 ../panvimdoc/panvimdoc.sh \
   --description 'kitty-scrollback.nvim' \
-  --vim-version 'NVIM v0.10+' \
+  --vim-version 'NVIM v0.12+' \
   --project-name kitty-scrollback.nvim \
   --input-file tmp_vimdoc_workdir/README.md \
   --demojify true \

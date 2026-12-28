@@ -14,14 +14,14 @@ test:
 		--headless \
 		--noplugin \
 		-u ${TESTS_INIT} \
-		-c "lua require([[plenary.test_harness]]).test_directory([[tests ! -regex .*_config.*_spec.*]], { minimal_init = '"${TESTS_INIT}"', timeout = "${TIMEOUT_MINS}", })"
+		-c "lua require([[plenary.test_harness]]).test_directory([[tests ! -regex .*_get_text_spec.*]], { minimal_init = '"${TESTS_INIT}"', timeout = "${TIMEOUT_MINS}", })"
 
 test-sequential:
 	@nvim \
 		--headless \
 		--noplugin \
 		-u ${TESTS_INIT} \
-		-c "lua require([[plenary.test_harness]]).test_directory([[tests ! -regex .*_config.*_spec.*]], { minimal_init = '"${TESTS_INIT}"', timeout = "${TIMEOUT_MINS}", sequential = true, })"
+		-c "lua require([[plenary.test_harness]]).test_directory([[tests ! -regex .*_get_text_spec.*]], { minimal_init = '"${TESTS_INIT}"', timeout = "${TIMEOUT_MINS}", sequential = true, })"
 
 test-all:
 	@nvim \

@@ -52,10 +52,6 @@ M.ignore = function(desc, ...)
   print(M.color_string('yellow', 'Ignored'), '||', desc)
 end
 
-M.now = function()
-  return vim.fn.strftime('%m-%d-%Y %H:%M:%S', vim.fn.localtime())
-end
-
 M.tempsocket = function(tmp_dir)
   vim.fn.mkdir(tmp_dir, 'p')
   local tmpdir_proc = M.debug(
@@ -91,14 +87,6 @@ end
 
 M.kitty_remote_send_text = function(txt, ...)
   return M.debug(vim.system(M.debug(M.kitty_remote_send_text_cmd(txt)), ...):wait())
-end
-
-M.kitty_remote_set_title_cmd = function(title)
-  return vim.list_extend(M.kitty_remote_cmd(), { 'set-window-title', title })
-end
-
-M.kitty_remote_set_title = function(title, ...)
-  return vim.system(M.kitty_remote_set_title_cmd(title), ...)
 end
 
 M.kitty_remote_close_window_cmd = function()
@@ -151,13 +139,6 @@ M.kitty_remote_kitten_kitty_scroll_prompt_cmd = function(direction, select_cmd_o
   return vim.list_extend(M.kitty_remote_kitten_cmd(), kitten_args)
 end
 
-M.kitty_remote_kitten_kitty_scroll_prompt = function(direction, select_cmd_output, ...)
-  return vim.system(
-    M.kitty_remote_kitten_kitty_scroll_prompt_cmd(direction, select_cmd_output),
-    ...
-  )
-end
-
 M.pause_seconds = function(delay)
   vim.uv.sleep((delay or 0.5) * 1000)
 end
@@ -176,39 +157,14 @@ M.move_forward_one_prompt = function()
   M.kitty_remote_kitten_kitty_scroll_prompt_and_pause(1)
 end
 
-M.move_backward_one_prompt = function()
-  M.kitty_remote_kitten_kitty_scroll_prompt_and_pause(-1)
-end
-
-M.move_to_first_prompt = function()
-  M.kitty_remote_kitten_kitty_scroll_prompt_and_pause(0)
-  M.kitty_remote_kitten_kitty_scroll_prompt_and_pause(-3)
-end
-
 M.move_to_last_prompt = function()
   M.kitty_remote_kitten_kitty_scroll_prompt_and_pause(0)
   M.kitty_remote_kitten_kitty_scroll_prompt_and_pause(3)
 end
 
-M.ksb_builtin_last_visited_cmd_output_and_move_forward = function()
-  M.ksb_b({ '--config', 'ksb_builtin_last_visited_cmd_output' }, {
-    msg = [[
-default configuration for the mousemap `ctrl+shift+right`
-
-Show clicked command output in kitty-scrollback.nvim
-]],
-  })
-  M.move_forward_one_prompt()
-end
-
-M.ksb_example_last_visited_cmd_output_plain_and_move_forward = function()
-  M.ksb_b(
-    { '--config', 'ksb_example_get_text_last_visited_cmd_output_plain' },
-    { msg = [[
-Show clicked command plaintext output in kitty-scrollback.nvim
-]] }
-  )
-  M.move_forward_one_prompt()
+M.move_to_first_prompt = function()
+  M.kitty_remote_kitten_kitty_scroll_prompt_and_pause(0)
+  M.kitty_remote_kitten_kitty_scroll_prompt_and_pause(-3)
 end
 
 M.with_pause_seconds_before = function(input, delay)
@@ -282,33 +238,6 @@ M.open_kitty_scrollback_nvim = function(config)
   }
 end
 
-M.ctrl_x = function()
-  return {
-    [[\x18]],
-    opts = {
-      send_by = 'string',
-    },
-  }
-end
-
-M.ctrl_e = function()
-  return {
-    [[\x05]],
-    opts = {
-      send_by = 'string',
-    },
-  }
-end
-
-M.alt_e = function()
-  return {
-    [[\x1be]],
-    opts = {
-      send_by = 'string',
-    },
-  }
-end
-
 M.control_enter = function()
   return {
     [[\x1b[13;5u]],
@@ -327,15 +256,6 @@ M.shift_enter = function()
   }
 end
 
-M.enter = function()
-  return {
-    [[\n]],
-    opts = {
-      send_by = 'string',
-    },
-  }
-end
-
 M.control_v = function()
   return {
     [[\x16]],
@@ -345,45 +265,9 @@ M.control_v = function()
   }
 end
 
-M.control_f = function()
-  return {
-    [[\x06]],
-    opts = {
-      send_by = 'string',
-    },
-  }
-end
-
-M.esc = function()
-  return {
-    [[\x1b]],
-    opts = {
-      send_by = 'string',
-    },
-  }
-end
-
-M.control_b = function()
-  return {
-    [[\x02]],
-    opts = {
-      send_by = 'string',
-    },
-  }
-end
-
 M.control_c = function()
   return {
     [[\x03]],
-    opts = {
-      send_by = 'string',
-    },
-  }
-end
-
-M.control_d = function()
-  return {
-    [[\x04]],
     opts = {
       send_by = 'string',
     },
@@ -562,13 +446,6 @@ M.assert_screen_starts_with = function(actual, expected, ...)
   assert_equals(actual, actual_rstrip, expected, expected_rstrip, ...)
 end
 
-M.assert_screen_ends_with = function(actual, expected, ...)
-  local expected_rstrip = expected.stdout:gsub('%s*\n', '\n')
-  local actual_rstrip =
-    M.replace_spinner_with_space(actual.stdout):gsub('%s*\n', '\n'):sub(-#expected_rstrip)
-  assert_equals(actual, actual_rstrip, expected, expected_rstrip, ...)
-end
-
 M.assert_screen_match = function(actual, expected, ...)
   local actual_rstrip = M.replace_spinner_with_space(actual.stdout):gsub('%s*\n', '\n')
   M.debug({
@@ -716,6 +593,44 @@ M.init_nvim = function(config_override)
     table.insert(init_config, [[)]])
     vim.fn.writefile(init_config, init_lua)
   end
+end
+
+M.shell = M.is_github_action and '/bin/bash' or 'bash --noprofile --norc'
+
+---Start a new kitty instance before each test and stop it after each test. Call inside describe()
+M.setup_kitty_per_test = function()
+  local ksb_dir = M.ksb_dir()
+  local tmpsock
+  local kitty_instance
+
+  M.init_nvim()
+
+  before_each(function()
+    vim.fn.mkdir(ksb_dir .. 'tests/workdir', 'p')
+    tmpsock = M.tempsocket(ksb_dir .. 'tmp/')
+    local kitty_cmd = M.debug({
+      M.kitty,
+      '--listen-on=unix:' .. tmpsock,
+      '--config',
+      ksb_dir .. 'tests/kitty.conf',
+      '--override',
+      'shell=' .. M.shell,
+      '--session',
+      '-', -- read session from stdin
+    })
+    kitty_instance = M.wait_for_kitty_remote_connection(kitty_cmd, tmpsock, {
+      stdin = 'cd ' .. ksb_dir .. 'tests/workdir',
+    })
+    M.feed_kitty({
+      M.with_pause_seconds_before(M.send_without_newline(M.clear())),
+    })
+  end)
+
+  after_each(function()
+    kitty_instance:kill(2)
+    kitty_instance = nil
+    vim.fn.delete(vim.fn.fnamemodify(tmpsock, ':p:h'), 'rf')
+  end)
 end
 
 return M
