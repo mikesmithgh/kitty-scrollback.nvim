@@ -1,5 +1,5 @@
 *kitty-scrollback.nvim.txt*                              kitty-scrollback.nvim
-                              For NVIM v0.12+    Last change: 2026 December 24
+                              For NVIM v0.12+    Last change: 2026 December 28
 
 ==============================================================================
 Table of Contents                    *kitty-scrollback.nvim-table-of-contents*
