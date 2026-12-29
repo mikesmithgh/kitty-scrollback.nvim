@@ -33,6 +33,7 @@ Navigate your [Kitty](https://sw.kovidgoyal.net/kitty/) scrollback buffer to qui
 - 🏃 [Quickstart](#-quickstart)
 - 📦 [Installation](#-installation)
 - 🛠️ [Setup](#%EF%B8%8F-setup)
+  - [Remote Control Security](#remote-control-security)
 - ⚙️ [Configuration](#%EF%B8%8F-configuration)
   - [Kitten Arguments](#kitten-arguments)
   - [Plugin Configuration](#plugin-configuration)
@@ -306,6 +307,40 @@ alter all default shortcuts that use [kitty_mod](https://sw.kovidgoyal.net/kitty
   # Show clicked command output in nvim
   mouse_map ctrl+shift+right press ungrabbed combine : mouse_select_command_output : kitty_scrollback_nvim --config ksb_builtin_last_visited_cmd_output
   ```
+
+### Remote Control Security
+
+#### Why is remote control required?
+
+kitty-scrollback.nvim runs in Neovim and uses Kitty's [remote control](https://sw.kovidgoyal.net/kitty/remote-control/) to communicate with Kitty. For example, it is used to
+- read the contents of the scrollback buffer (`kitty @ get-text`)
+- open and close windows (`kitty @ launch` and `kitty @ close-window`)
+- send the visual selection to Kitty when you execute or paste it (`kitty @ send-text`)
+
+Neovim runs these commands in the background without access to the TTY, so Kitty must also listen on a socket (`listen_on`).
+
+#### What are the risks?
+
+A program that can remote control Kitty can do anything that you can do in Kitty. This includes reading the contents of your windows and sending text to them, which can run commands in your shell.
+
+| `allow_remote_control` | Requests from the socket | Requests from the TTY    | Works with kitty-scrollback.nvim |
+| :--------------------- | :----------------------- | :----------------------- | :------------------------------- |
+| `socket-only`          | Accepted                 | Denied                   | Yes (recommended)                |
+| `socket`               | Accepted                 | Confirmed by password    | Yes                              |
+| `yes`                  | Accepted                 | Accepted                 | Yes                              |
+| `password`             | Confirmed by password    | Confirmed by password    | No                               |
+| `no` (Kitty's default) | Denied                   | Denied                   | No                               |
+
+With `yes`, any program running in a Kitty window can control Kitty, including programs on a remote computer that you are connected to over SSH.
+
+#### How do I minimize the risks?
+
+- Use `allow_remote_control socket-only`. TTY requests are denied, but any program that can connect to the socket is still accepted.
+- Use a Unix socket for `listen_on`. Do not use a TCP socket, because file permissions do not protect it.
+- On a computer that you share with other users, put the socket in a directory that only you can access instead of `/tmp`.
+- If you need TTY requests for something else, use `socket` with [remote_control_password](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.remote_control_password) to limit the actions that each password allows, instead of `yes`.
+
+If you do not want to enable remote control, you cannot use kitty-scrollback.nvim. Kitty's [scrollback_pager](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_pager) option can open the scrollback buffer in Neovim without it.
 
 ## ⚙️ Configuration
 

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Question
+    url: https://github.com/mikesmithgh/kitty-scrollback.nvim/discussions
+    about: Ask a question or share your configuration
