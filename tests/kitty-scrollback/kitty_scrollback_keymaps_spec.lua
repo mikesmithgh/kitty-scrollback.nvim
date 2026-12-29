@@ -4,6 +4,7 @@ describe('kitty-scrollback.nvim keymaps', function()
   local ksb_keymaps = require('kitty-scrollback.keymaps')
 
   local plug_mappings = {
+    { 'v', '<Plug>(KsbVisualYankLine)' },
     { 'v', '<Plug>(KsbVisualYank)' },
     { 'n', '<Plug>(KsbNormalYankEnd)' },
     { 'n', '<Plug>(KsbNormalYank)' },

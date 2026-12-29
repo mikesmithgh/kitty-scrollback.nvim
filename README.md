@@ -862,7 +862,7 @@ require('kitty-scrollback').setup({
 | `<Plug>(KsbVisualYank)`       | `<Leader>y`     | v     |                            | Maps to `"+y`                                                                           |
 | `<Plug>(KsbNormalYankEnd)`    | `<Leader>Y`     | n     |                            | Maps to `"+y$`                                                                          |
 | `<Plug>(KsbNormalYank)`       | `<Leader>y`     | n     |                            | Maps to `"+y`                                                                           |
-| `<Plug>(KsbNormalYankLine)`   | `<Leader>yy`    | n     |                            | Maps to `"+yy`                                                                          |
+| `<Plug>(KsbYankLine)`         | `<Leader>yy`    | n     |                            | Maps to `"+yy`                                                                          |
 
 
 ## 🪛 Optional Setup
