@@ -52,6 +52,7 @@ local M = {}
 ---@field bufid integer|nil the buffer ID of the scrollback buffer
 ---@field winid integer|nil the initial window ID of the scrollback buffer, this ID is not always guaranteed to be correct if the user has modified the window layout
 ---@field kitty_loading_proc vim.SystemObj|nil the background launch of the kitty overlay loading window, the window is closed by matching a kitty user variable
+---@field messagesopt {orig: string, suppressed: string}|nil original and temporary values of messagesopt, nil when it is not overridden
 ---@field kitty_colors table
 ---@field kitty_data KsbKittyData
 local p = {}
@@ -262,6 +263,7 @@ M.setup = function(kitty_data_str)
   set_options()
 
   ksb_util.setup(p, opts)
+  ksb_util.suppress_hit_enter() -- restored when the scrollback buffer is ready or an error is displayed
   ksb_kitty_cmds.setup(p, opts)
   ksb_win.setup(p, opts)
   ksb_autocmds.setup(p, opts)
@@ -393,6 +395,7 @@ M.launch = function()
             )
           end
         end
+        ksb_util.restore_hit_enter()
         if
           opts.callbacks
           and opts.callbacks.after_ready

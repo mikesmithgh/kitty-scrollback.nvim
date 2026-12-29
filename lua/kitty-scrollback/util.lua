@@ -61,6 +61,34 @@ M.restore_and_redraw = function()
   vim.cmd.redraw()
 end
 
+---Skip hit-enter prompts during startup so that messages do not block loading the scrollback buffer
+---Messages are still available in `:messages`
+M.suppress_hit_enter = function()
+  local orig = vim.o.messagesopt
+  local items = vim.split(orig, ',', { plain = true })
+  if not vim.tbl_contains(items, 'hit-enter') then
+    return
+  end
+  items = vim.tbl_filter(function(item)
+    return item ~= 'hit-enter' and not vim.startswith(item, 'wait:')
+  end, items)
+  table.insert(items, 'wait:0')
+  vim.o.messagesopt = table.concat(items, ',')
+  p.messagesopt = { orig = orig, suppressed = vim.o.messagesopt }
+end
+
+---Restore the option changed by suppress_hit_enter, unless it was modified by the user in the meantime
+M.restore_hit_enter = function()
+  local messagesopt = p and p.messagesopt
+  if not messagesopt then
+    return
+  end
+  p.messagesopt = nil
+  if vim.o.messagesopt == messagesopt.suppressed then
+    vim.o.messagesopt = messagesopt.orig
+  end
+end
+
 M.tab_offset = function()
   -- if always displaying a tabline or if displaying a tabline when more than one tab exists
   if vim.o.showtabline >= 2 or (vim.o.showtabline == 1 and vim.fn.tabpagenr('$') > 1) then
@@ -117,6 +145,7 @@ M.plug_mapping_names = {
 }
 
 M.display_error = function(msg)
+  M.restore_hit_enter()
   local error_header = {
     '',
     '==============================================================================',
@@ -145,6 +174,7 @@ M.display_error = function(msg)
 end
 
 M.display_cmd_error = function(cmd, r, header)
+  M.restore_hit_enter()
   local msg = vim.list_extend({}, header or {})
   local stdout = r.stdout or ''
   local stderr = r.stderr or ''

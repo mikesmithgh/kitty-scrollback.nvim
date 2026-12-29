@@ -106,6 +106,22 @@ Press ENTER or type command to continue.*]],
     )
   end)
 
+  it('should not display a hit-enter prompt for messages during startup', function()
+    h.kitty_remote_kitten_kitty_scrollback_nvim({
+      '--nvim-args',
+      '-c',
+      [[lua vim.g.ksb_messagesopt = vim.o.messagesopt vim.api.nvim_echo({ { 'ksb one\nksb two\nksb three' } }, true, {})]],
+    })
+    h.assert_screen_not_match(h.feed_kitty({}), { pattern = 'Press ENTER' })
+    -- the message is kept in the history and the original option is restored
+    h.assert_screen_match(
+      h.feed_kitty({
+        [[:lua vim.print({ vim.fn.execute('messages'):match('ksb three'), vim.o.messagesopt == vim.g.ksb_messagesopt, vim.bo.filetype })]],
+      }),
+      { pattern = '\n{ "ksb three", true, "kitty%-scrollback" }\nPress ENTER' }
+    )
+  end)
+
   it('should temporarily block user input on start', function()
     h.kitty_remote_kitten_kitty_scrollback_nvim()
     h.assert_screen_not_match(

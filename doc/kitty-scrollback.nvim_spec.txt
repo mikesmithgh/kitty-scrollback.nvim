@@ -37,9 +37,10 @@ KsbPrivate                                  *kitty-scrollback.launch.KsbPrivate*
     Fields: ~
         {orig_columns}        (number)
         {orig_normal_hl}      (table|nil)
-        {bufid}               (integer|nil)        the buffer ID of the scrollback buffer
-        {winid}               (integer|nil)        the initial window ID of the scrollback buffer, this ID is not always guaranteed to be correct if the user has modified the window layout
-        {kitty_loading_proc}  (vim.SystemObj|nil)  the background launch of the kitty overlay loading window, the window is closed by matching a kitty user variable
+        {bufid}               (integer|nil)                          the buffer ID of the scrollback buffer
+        {winid}               (integer|nil)                          the initial window ID of the scrollback buffer, this ID is not always guaranteed to be correct if the user has modified the window layout
+        {kitty_loading_proc}  (vim.SystemObj|nil)                    the background launch of the kitty overlay loading window, the window is closed by matching a kitty user variable
+        {messagesopt}         ({orig:string,suppressed:string}|nil)  original and temporary values of messagesopt, nil when it is not overridden
         {kitty_colors}        (table)
         {kitty_data}          (KsbKittyData)
 
