@@ -1,0 +1,86 @@
+name: Bug report
+description: Report a problem with kitty-scrollback.nvim
+title: "bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you report a bug, run `kitty` in your Kitty terminal to open a new instance and check if the problem also happens there. Environment variables may not be set correctly in the first instance of Kitty.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what did you expect to happen? Screenshots and recordings are helpful.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: checkhealth
+    attributes:
+      label: Health check
+      description: Run `:KittyScrollbackCheckHealth` and paste the output. If it fails, paste the error.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: kitty-version
+    attributes:
+      label: Kitty version
+      description: Output of `kitty --version`
+    validations:
+      required: true
+  - type: input
+    id: nvim-version
+    attributes:
+      label: Neovim version
+      description: First line of `nvim --version`
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: macOS 15, Ubuntu 24.04, etc.
+    validations:
+      required: true
+  - type: input
+    id: shell
+    attributes:
+      label: Shell and version
+      placeholder: bash 5.3, fish 4.0, zsh 5.9, etc.
+    validations:
+      required: true
+  - type: dropdown
+    id: multiplexer
+    attributes:
+      label: Terminal multiplexer
+      description: Are you running Kitty with a terminal multiplexer?
+      options:
+        - None
+        - tmux
+        - screen
+        - Other (specify in the description)
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Neovim distribution
+      description: Leave blank if you do not use one
+      placeholder: LazyVim, NvChad, AstroNvim, etc.
+  - type: textarea
+    id: config
+    attributes:
+      label: Configuration
+      description: Your kitty-scrollback.nvim setup and the related lines in kitty.conf
