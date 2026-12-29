@@ -22,7 +22,7 @@
 
 ---@class KsbOpts
 ---@field callbacks KsbCallbacks|nil fire and forget callback functions
----@field keymaps_enabled boolean|nil if true, enabled all default keymaps
+---@field keymaps_enabled boolean|nil if true, enable all default keymaps. The <Plug> mappings are always defined
 ---@field restore_options boolean|nil if true, restore options that were modified while processing the scrollback buffer
 ---@field highlight_overrides KsbHighlights|nil kitty-scrollback.nvim highlight overrides
 ---@field status_window KsbStatusWindowOpts|nil options for status window indicating that kitty-scrollback.nvim is ready

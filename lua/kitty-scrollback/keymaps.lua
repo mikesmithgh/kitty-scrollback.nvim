@@ -37,23 +37,19 @@ M.setup = function(private, options)
   p = private ---@diagnostic disable-line: unused-local
   opts = options
 
+  -- always define <Plug> mappings so that user keymaps work when the default keymaps are disabled
+  vim.keymap.set({ 'n' }, plug.CLOSE_OR_QUIT_ALL, vim.schedule_wrap(ksb_api.close_or_quit_all), {})
+  vim.keymap.set({ 'n', 't', 'i' }, plug.QUIT_ALL, ksb_api.quit_all, {})
+
+  vim.keymap.set({ 'v' }, plug.YANK_LINE, '"+Y', {})
+  vim.keymap.set({ 'v' }, plug.VISUAL_YANK, '"+y', {})
+  vim.keymap.set({ 'v' }, plug.EXECUTE_VISUAL_CMD, ksb_api.execute_visual_command, {})
+  vim.keymap.set({ 'v' }, plug.PASTE_VISUAL_CMD, ksb_api.paste_visual_command, {})
+  vim.keymap.set({ 'n' }, plug.NORMAL_YANK_END, '"+y$', {})
+  vim.keymap.set({ 'n' }, plug.NORMAL_YANK, '"+y', {})
+  vim.keymap.set({ 'n' }, plug.YANK_LINE, '"+yy', {})
+
   if opts.keymaps_enabled then
-    vim.keymap.set(
-      { 'n' },
-      plug.CLOSE_OR_QUIT_ALL,
-      vim.schedule_wrap(ksb_api.close_or_quit_all),
-      {}
-    )
-    vim.keymap.set({ 'n', 't', 'i' }, plug.QUIT_ALL, ksb_api.quit_all, {})
-
-    vim.keymap.set({ 'v' }, plug.YANK_LINE, '"+Y', {})
-    vim.keymap.set({ 'v' }, plug.VISUAL_YANK, '"+y', {})
-    vim.keymap.set({ 'v' }, plug.EXECUTE_VISUAL_CMD, ksb_api.execute_visual_command, {})
-    vim.keymap.set({ 'v' }, plug.PASTE_VISUAL_CMD, ksb_api.paste_visual_command, {})
-    vim.keymap.set({ 'n' }, plug.NORMAL_YANK_END, '"+y$', {})
-    vim.keymap.set({ 'n' }, plug.NORMAL_YANK, '"+y', {})
-    vim.keymap.set({ 'n' }, plug.YANK_LINE, '"+yy', {})
-
     set_global_defaults()
   end
 end
