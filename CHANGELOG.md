@@ -1,3 +1,9 @@
+## [10.0.2](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.0.1...v10.0.2) (2026-12-29)
+
+### Bug Fixes
+
+* prevent window title from injecting Lua into nvim startup command ([#378](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/378)) ([2b718b3](https://github.com/mikesmithgh/kitty-scrollback.nvim/commit/2b718b3d09027572d085d3e6bd07df0eb5180cb5))
+
 ## [10.0.1](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.0.0...v10.0.1) (2026-12-29)
 
 ### Bug Fixes
