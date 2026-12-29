@@ -1,3 +1,5 @@
+local assert = require('luassert.assert')
+
 describe('kitty-scrollback.nvim keymaps', function()
   local ksb_keymaps = require('kitty-scrollback.keymaps')
 
