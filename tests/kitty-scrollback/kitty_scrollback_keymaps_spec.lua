@@ -4,6 +4,7 @@ describe('kitty-scrollback.nvim keymaps', function()
   local ksb_keymaps = require('kitty-scrollback.keymaps')
 
   local plug_mappings = {
+    { 'v', '<Plug>(KsbVisualYankLine)' },
     { 'v', '<Plug>(KsbVisualYank)' },
     { 'n', '<Plug>(KsbNormalYankEnd)' },
     { 'n', '<Plug>(KsbNormalYank)' },
@@ -48,6 +49,8 @@ describe('kitty-scrollback.nvim keymaps', function()
     ksb_keymaps.setup({}, { keymaps_enabled = true })
     assert_mapped(plug_mappings, true)
     assert_mapped(default_mappings, true)
+    assert.are.equal('<Plug>(KsbVisualYankLine)', vim.fn.maparg('<leader>Y', 'v'))
+    assert.are.equal('"+Y', vim.fn.maparg('<Plug>(KsbVisualYankLine)', 'v'))
   end)
 
   it('should only define plug mappings when keymaps_enabled is false', function()
