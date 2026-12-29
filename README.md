@@ -52,6 +52,7 @@ Navigate your [Kitty](https://sw.kovidgoyal.net/kitty/) scrollback buffer to qui
 - 🫡 [Commands](#-commands)
 - ⌨️ [Keymaps](#%EF%B8%8F-keymaps)
 - 🪛 [Optional Setup](#-optional-setup)
+  - [Related Kitty options](#related-kitty-options)
   - [fzf-lua integration](#fzf-lua-integration)
 - 👏 [Recommendations](#-recommendations)
 - 🤝 [Acknowledgements](#-acknowledgements)
@@ -865,6 +866,30 @@ require('kitty-scrollback').setup({
 
 
 ## 🪛 Optional Setup
+
+### Related Kitty options
+
+The following options in [kitty.conf](https://sw.kovidgoyal.net/kitty/conf/) are related to kitty-scrollback.nvim. See [Setup](#%EF%B8%8F-setup) for the required options. This includes `shell_integration`, which the mappings that show the output of a command depend on.
+
+| Option | Kitty Default | Description |
+| :----- | :------------ | :---------- |
+| [scrollback_lines](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_lines) | `2000` | Number of lines of history that Kitty keeps in memory. Increase this to see more history in kitty-scrollback.nvim. Very large values use more memory and can slow down Kitty. |
+| [scrollback_pager_history_size](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_pager_history_size) | `0` (disabled) | Size in MB of additional history that you cannot scroll to in Kitty. kitty-scrollback.nvim includes this history when it opens the entire scrollback buffer. Kitty recommends this over a very large `scrollback_lines`. 1 MB is approximately 10000 lines of 100 characters. |
+| [scrollback_pager](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_pager) | `less` with arguments | Program that Kitty's own actions, such as `show_scrollback` and `search_scrollback`, open. kitty-scrollback.nvim does not use this option. |
+| [scrollback_fill_enlarged_window](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_fill_enlarged_window) | `no` | If `yes`, Kitty fills the new space with lines from the scrollback buffer when a window is enlarged. kitty-scrollback.nvim does not require a specific value. |
+| [exe_search_path](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.exe_search_path) | Not set | Additional paths that Kitty searches for programs. Set this if kitty-scrollback.nvim reports that it cannot find `nvim` or `kitty`. |
+| [selection_foreground, selection_background](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.selection_foreground) | `#000000`, `#fffacd` | Colors of selected text. kitty-scrollback.nvim uses these for the Visual selection if `visual_selection_highlight_mode` is `kitty`. |
+
+Changes to `scrollback_lines` and `scrollback_pager_history_size` only affect new Kitty windows.
+
+> [!NOTE]\
+> kitty-scrollback.nvim sets the Neovim option `scrollback` to `100000`. Neovim discards the oldest lines if the history is longer than that.
+
+#### Example configuration
+```kitty
+scrollback_lines 10000
+scrollback_pager_history_size 10
+```
 
 ### fzf-lua integration
 
