@@ -1,3 +1,4 @@
+local assert = require('luassert.assert')
 local h = require('tests.kitty-scrollback.helpers')
 
 ---@param count integer
@@ -69,6 +70,39 @@ $
 true
 Press ENTER or type command to continue.*]],
       }
+    )
+  end)
+
+  it('should not execute Lua from the window title', function()
+    -- closes a [[ ]] string, runs a function, and reopens the string so that the command stays valid
+    local title = ']]..(function() vim.g.ksb_injected = 1 return [[]] end)()..[['
+    -- record the title received by the plugin before launching as usual
+    local record_title = table.concat({
+      'autocmd User KittyScrollbackLaunch lua',
+      "local launch = require('kitty-scrollback.launch')",
+      'local setup_and_launch = launch.setup_and_launch',
+      'launch.setup_and_launch = function(data)',
+      'vim.g.ksb_title = vim.json.decode(data).window_title',
+      'return setup_and_launch(data)',
+      'end',
+    }, ' ')
+
+    assert.are.equal(0, h.kitty_remote_set_window_title(title).code)
+    h.kitty_remote_kitten_kitty_scrollback_nvim({
+      '--env',
+      'KSB_EXPECTED_TITLE=' .. title,
+      '--nvim-args',
+      '--cmd',
+      record_title,
+    })
+    h.assert_screen_match(
+      h.feed_kitty({
+        h.with_pause_seconds_before(
+          [[:lua vim.print({ vim.g.ksb_injected or 0, vim.g.ksb_title == vim.env.KSB_EXPECTED_TITLE, vim.bo.filetype })]],
+          2
+        ),
+      }),
+      { pattern = '\n{ 0, true, "kitty%-scrollback" }\n' }
     )
   end)
 

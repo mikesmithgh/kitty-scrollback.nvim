@@ -97,6 +97,14 @@ M.kitty_remote_close_window = function()
   return M.debug(vim.system(M.kitty_remote_close_window_cmd()):wait())
 end
 
+M.kitty_remote_set_window_title_cmd = function(title)
+  return vim.list_extend(M.kitty_remote_cmd(), { 'set-window-title', '--match=recent:0', title })
+end
+
+M.kitty_remote_set_window_title = function(title)
+  return M.debug(vim.system(M.kitty_remote_set_window_title_cmd(title)):wait())
+end
+
 M.kitty_remote_ls_cmd = function()
   return vim.list_extend(M.kitty_remote_cmd(), { 'ls' })
 end

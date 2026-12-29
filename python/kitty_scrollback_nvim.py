@@ -160,7 +160,9 @@ def handle_result(args: List[str],
                                    target_window_id,
                                    config,
                                    kitty_path)
-        kitty_data = json.dumps(kitty_data_str)
+        # encode twice, the outer pass turns the JSON into a quoted and escaped Lua string
+        # so that values such as the window title cannot inject Lua into the command below
+        kitty_data = json.dumps(json.dumps(kitty_data_str))
 
         if w.title.startswith('kitty-scrollback.nvim'):
             print(
@@ -188,7 +190,7 @@ def handle_result(args: List[str],
             '  callback = function()'
             f'  vim.opt.runtimepath:append([[{ksb_dir}]])'
             '   vim.api.nvim_exec_autocmds([[User]], { pattern = [[KittyScrollbackLaunch]], modeline = false })'
-            f'  require([[kitty-scrollback.launch]]).setup_and_launch([[{kitty_data}]])'
+            f'  require([[kitty-scrollback.launch]]).setup_and_launch({kitty_data})'
             ' end,'
             ' })')
 
