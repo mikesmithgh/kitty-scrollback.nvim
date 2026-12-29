@@ -1,3 +1,9 @@
+# [10.1.0](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.0.3...v10.1.0) (2026-12-29)
+
+### Features
+
+* hide hit-enter prompts during startup ([#386](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/386)) ([5941687](https://github.com/mikesmithgh/kitty-scrollback.nvim/commit/5941687aedbe3b3220256c2625ed36d8ce9b3ca1)), closes [#283](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/283)
+
 ## [10.0.3](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.0.2...v10.0.3) (2026-12-29)
 
 ### Bug Fixes

@@ -625,6 +625,11 @@ require('kitty-scrollback').setup({
 })
 ```
 
+#### Startup Messages
+
+kitty-scrollback.nvim temporarily changes `messagesopt` so that messages from your Neovim configuration do not stop at a "Press ENTER" prompt while the scrollback buffer is loading.
+The original value is restored when the scrollback buffer is ready. Run `:messages` to view any messages or errors that occurred during startup.
+
 ### Nerd Fonts 
 
 By default, `kitty-scrollback.nvim` uses [Nerd Fonts](https://www.nerdfonts.com) in the status window. If you would like to 
