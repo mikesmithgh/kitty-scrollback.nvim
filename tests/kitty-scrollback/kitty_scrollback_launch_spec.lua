@@ -1,3 +1,4 @@
+local assert = require('luassert.assert')
 local h = require('tests.kitty-scrollback.helpers')
 
 ---@param count integer
