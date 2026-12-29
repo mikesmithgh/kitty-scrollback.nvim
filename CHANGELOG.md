@@ -1,3 +1,9 @@
+## [10.0.1](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.0.0...v10.0.1) (2026-12-29)
+
+### Bug Fixes
+
+* use literal CR and ESC bytes for bsd and busybox sed compatibility ([#370](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/370)) ([4331098](https://github.com/mikesmithgh/kitty-scrollback.nvim/commit/4331098bc2f0955511297f38864c6d0b43c2d94c))
+
 # [10.0.0](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v9.3.1...v10.0.0) (2026-12-28)
 
 * feat!: remove paste window and command-line editing ([#379](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/379)) ([85cba4e](https://github.com/mikesmithgh/kitty-scrollback.nvim/commit/85cba4ee3245bd121f688cb492b790bc0e25ee22))
