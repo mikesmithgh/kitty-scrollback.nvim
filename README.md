@@ -52,6 +52,7 @@ Navigate your [Kitty](https://sw.kovidgoyal.net/kitty/) scrollback buffer to qui
 - 🫡 [Commands](#-commands)
 - ⌨️ [Keymaps](#%EF%B8%8F-keymaps)
 - 🪛 [Optional Setup](#-optional-setup)
+  - [Kitty scrollback options](#kitty-scrollback-options)
   - [fzf-lua integration](#fzf-lua-integration)
 - 👏 [Recommendations](#-recommendations)
 - 🤝 [Acknowledgements](#-acknowledgements)
@@ -842,6 +843,28 @@ The API is available via the `kitty-scrollback.api` module. e.g., `require('kitt
 
 
 ## 🪛 Optional Setup
+
+### Kitty scrollback options
+
+The following options in [kitty.conf](https://sw.kovidgoyal.net/kitty/conf/) are related to the scrollback buffer.
+
+| Option | Kitty Default | Description |
+| :----- | :------------ | :---------- |
+| [scrollback_lines](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_lines) | `2000` | Number of lines of history that Kitty keeps in memory. Increase this to see more history in kitty-scrollback.nvim. Very large values use more memory and can slow down Kitty. |
+| [scrollback_pager_history_size](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_pager_history_size) | `0` (disabled) | Size in MB of additional history that you cannot scroll to in Kitty. kitty-scrollback.nvim includes this history when it opens the entire scrollback buffer. Kitty recommends this over a very large `scrollback_lines`. 1 MB is approximately 10000 lines of 100 characters. |
+| [scrollback_pager](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_pager) | `less` with arguments | Program that Kitty's own `show_scrollback` action opens. kitty-scrollback.nvim does not use this option, so you do not need to change it. |
+| [scrollback_fill_enlarged_window](https://sw.kovidgoyal.net/kitty/conf/#opt-kitty.scrollback_fill_enlarged_window) | `no` | If `yes`, Kitty fills the new space with lines from the scrollback buffer when a window is enlarged. kitty-scrollback.nvim does not require a specific value. |
+
+Changes to `scrollback_lines` and `scrollback_pager_history_size` only affect new Kitty windows.
+
+> [!NOTE]\
+> kitty-scrollback.nvim sets the Neovim option `scrollback` to `100000`. Neovim discards the oldest lines if the history is longer than that.
+
+#### Example configuration
+```kitty
+scrollback_lines 10000
+scrollback_pager_history_size 10
+```
 
 ### fzf-lua integration
 
