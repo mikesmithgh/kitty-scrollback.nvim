@@ -1,3 +1,9 @@
+## [10.0.3](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.0.2...v10.0.3) (2026-12-29)
+
+### Bug Fixes
+
+* define plug mappings when keymaps_enabled is false ([#382](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/382)) ([1351008](https://github.com/mikesmithgh/kitty-scrollback.nvim/commit/1351008fdd3da642fae7b7e978de2fdb60bdd581)), closes [#154](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/154)
+
 ## [10.0.2](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.0.1...v10.0.2) (2026-12-29)
 
 ### Bug Fixes
