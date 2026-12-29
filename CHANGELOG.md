@@ -1,3 +1,9 @@
+## [10.1.1](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.1.0...v10.1.1) (2026-12-29)
+
+### Bug Fixes
+
+* restore visual mode line yank mapping ([#387](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/387)) ([204e85c](https://github.com/mikesmithgh/kitty-scrollback.nvim/commit/204e85c53d071f547db842a0bebdf172c4ec2b9c))
+
 # [10.1.0](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.0.3...v10.1.0) (2026-12-29)
 
 ### Features
