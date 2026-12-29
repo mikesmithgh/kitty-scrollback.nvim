@@ -573,6 +573,22 @@ The configuration precedence is `default` > `global` > `builtin` > `user` where 
 }
 ```
 
+#### Overriding Neovim Options
+
+kitty-scrollback.nvim changes some Neovim options (e.g., `wrap`, `number`, `laststatus`) to display the scrollback buffer. To override them, set the options in the `after_ready` callback:
+
+```lua
+require('kitty-scrollback').setup({
+  {
+    callbacks = {
+      after_ready = function()
+        vim.o.wrap = true
+      end,
+    },
+  },
+})
+```
+
 ### Nerd Fonts 
 
 By default, `kitty-scrollback.nvim` uses [Nerd Fonts](https://www.nerdfonts.com) in the status window. If you would like to 
