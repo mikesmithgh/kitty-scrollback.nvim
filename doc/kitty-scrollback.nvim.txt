@@ -1,5 +1,5 @@
 *kitty-scrollback.nvim.txt*                              kitty-scrollback.nvim
-                              For NVIM v0.12+    Last change: 2026 December 28
+                              For NVIM v0.12+    Last change: 2026 December 29
 
 ==============================================================================
 Table of Contents                    *kitty-scrollback.nvim-table-of-contents*
@@ -511,7 +511,7 @@ CONFIGURATION OPTIONS
         -- fun(kitty_data: KsbKittyData, opts: KsbOpts)?  callback executed after scrollback buffer is loaded and cursor is positioned
         after_ready = nil,
       },
-      -- boolean? if true, enabled all default keymaps
+      -- boolean? if true, enable all default keymaps. The <Plug> mappings are always defined
       keymaps_enabled = true,
       -- boolean? if true, restore options that were modified while processing the scrollback buffer
       restore_options = false,
@@ -575,6 +575,25 @@ CONFIGURATION OPTIONS
       -- boolean? if true, writes the scrollback buffer to a temporary file (used for external tools like ripgrep)
       scrollback_tempfile = false,
     }
+<
+
+
+OVERRIDING NEOVIM OPTIONS
+
+kitty-scrollback.nvim changes some Neovim options (e.g., `wrap`, `number`,
+`laststatus`) to display the scrollback buffer. To override them, set the
+options in the `after_ready` callback:
+
+>lua
+    require('kitty-scrollback').setup({
+      {
+        callbacks = {
+          after_ready = function()
+            vim.o.wrap = true
+          end,
+        },
+      },
+    })
 <
 
 
@@ -821,6 +840,28 @@ KEYMAPS                                        *kitty-scrollback.nvim-keymaps*
 
 The API is available via the `kitty-scrollback.api` module. e.g.,
 `require('kitty-scrollback.api')`
+
+To change a single keymap, map your own key to the `<Plug>` mapping before
+kitty-scrollback.nvim launches, for example in your Neovim configuration. The
+default key for that `<Plug>` mapping is then not set.
+
+To disable all of the default keymaps, set `keymaps_enabled = false`. The
+`<Plug>` mappings are still defined, so you can map only the ones that you
+want. For example,
+
+>lua
+    require('kitty-scrollback').setup({
+      {
+        keymaps_enabled = false,
+        callbacks = {
+          after_setup = function()
+            vim.keymap.set({ 'n' }, '<Esc>', '<Plug>(KsbCloseOrQuitAll)', {})
+            vim.keymap.set({ 'v' }, '<C-y>', '<Plug>(KsbVisualYank)', {})
+          end,
+        },
+      },
+    })
+<
 
   --------------------------------------------------------------------------------------------------------------------
 <Plug> Mapping                Default      Mode    API                        Description
