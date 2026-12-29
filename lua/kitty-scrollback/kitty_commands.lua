@@ -29,8 +29,8 @@ local function get_scrollback_cmd(get_text_args)
     p.kitty_data.window_id,
     get_text_args.kitty
   )
-  -- embed literal CR and ESC bytes rather than the \r and \x1b escapes, which only gnu sed expands (bsd and busybox sed pass them through literally)
-  local sed_cmd = "sed -E "
+  -- embed literal CR and ESC bytes because escape support varies between sed implementations (e.g., busybox does not expand \x1b)
+  local sed_cmd = 'sed -E '
     .. "-e 's/\r//g' " -- remove CR added by --add-wrap-markers, which adds empty lines at end of screen
     .. "-e 's/$/\x1b[0m/g'" -- append all lines with reset to avoid unintended colors
   local flush_stdout_cmd = p.kitty_data.kitty_path .. [[ +runpy 'sys.stdout.flush()']]

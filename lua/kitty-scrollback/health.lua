@@ -110,8 +110,8 @@ local function check_sed()
     return
   end
 
-  local esc = vim.fn.eval([["\e"]]) -- literal ESC byte, matches the portable command used to read the scrollback
-  local cr = vim.fn.eval([["\r"]]) -- literal CR byte
+  local esc = '\x1b' -- literal ESC byte, matches the portable command used to read the scrollback
+  local cr = '\r' -- literal CR byte
   local cmd = {
     'sed',
     '-E',
