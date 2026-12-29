@@ -656,23 +656,21 @@ The configuration precedence is `default` > `global` > `builtin` > `user` where 
 }
 ```
 
-#### Enabling Text Wrapping
+#### Overriding Neovim Options
 
-To enable text wrapping in the scrollback buffer, you can use the `after_launch` callback to set the `wrap` option:
+kitty-scrollback.nvim changes some Neovim options (e.g., `wrap`, `number`, `laststatus`) to display the scrollback buffer. To override them, set the options in the `after_ready` callback:
 
 ```lua
 require('kitty-scrollback').setup({
   {
     callbacks = {
-      after_launch = function(kitty_data, opts)
+      after_ready = function()
         vim.o.wrap = true
       end,
     },
   },
 })
 ```
-
-This configuration enables text wrapping for the entire scrollback buffer, making long lines wrap to fit within the window width. The `after_launch` callback is executed after the scrollback buffer has been loaded but before the cursor is positioned, making it an ideal place to set buffer-specific options like text wrapping.
 
 ### Nerd Fonts 
 
