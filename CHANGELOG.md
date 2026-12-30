@@ -1,3 +1,9 @@
+# [10.2.0](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.1.1...v10.2.0) (2026-12-30)
+
+### Features
+
+* show a notice once about the future of kitty-scrollback.nvim ([#390](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/390)) ([b220338](https://github.com/mikesmithgh/kitty-scrollback.nvim/commit/b220338055fc08164b0ebc0c9ffff557c8eceda9))
+
 ## [10.1.1](https://github.com/mikesmithgh/kitty-scrollback.nvim/compare/v10.1.0...v10.1.1) (2026-12-29)
 
 ### Bug Fixes
