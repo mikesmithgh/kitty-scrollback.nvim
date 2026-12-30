@@ -6,6 +6,15 @@
 
 # 😽 kitty-scrollback.nvim
 
+<!-- panvimdoc-ignore-start -->
+
+> [!CAUTION]\
+> Kitty is getting a new built-in pager with Vim-style navigation, search, and copy. It is planned for Kitty 1.0.0 and is available now in the [nightly build](https://github.com/kovidgoyal/kitty/releases/tag/nightly). It may cover most of what this plugin is used for, so I am considering sunsetting kitty-scrollback.nvim.
+>
+> **Nothing has been decided, and the plugin still works.** Please share your feedback in [#388](https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/388).
+
+<!-- panvimdoc-ignore-end -->
+
 Navigate your [Kitty](https://sw.kovidgoyal.net/kitty/) scrollback buffer to quickly search, copy, and execute commands in [Neovim](https://neovim.io/).
 
 <!-- panvimdoc-ignore-start -->
