@@ -581,6 +581,12 @@ M.init_nvim = function(config_override)
     vim.system({ 'rm', '-rf', nvim_config_dir }):wait()
   end
   vim.fn.mkdir(nvim_config_dir, 'p')
+
+  -- the sunset notice is only displayed once, mark it as shown so that it does not cover the screen
+  local state_dir = vim.fn.fnamemodify(vim.fn.stdpath('state') --[[@as string]], ':h')
+    .. '/ksb-nvim-tests/kitty-scrollback'
+  vim.fn.mkdir(state_dir, 'p')
+  vim.fn.writefile({}, state_dir .. '/sunset-notice')
   local init_lua = nvim_config_dir .. '/init.lua'
   local example_lua = M.ksb_dir() .. [[tests/example.lua]]
   vim.uv.fs_copyfile(example_lua, init_lua)

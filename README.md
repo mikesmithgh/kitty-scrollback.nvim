@@ -615,6 +615,8 @@ The configuration precedence is `default` > `global` > `builtin` > `user` where 
   scrollback_columns = 300,
   -- boolean? if true, writes the scrollback buffer to a temporary file (used for external tools like ripgrep)
   scrollback_tempfile = false,
+  -- boolean? if true, always show a notice about the future of kitty-scrollback.nvim. If false, never show it. If nil, only show it once. See https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/388
+  sunset_notice = nil,
 }
 ```
 
