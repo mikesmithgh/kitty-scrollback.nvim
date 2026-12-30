@@ -410,6 +410,7 @@ M.launch = function()
         if block_input_timer then
           vim.fn.timer_stop(block_input_timer)
         end
+        ksb_win.show_sunset_notice()
       end)
     end)
     if

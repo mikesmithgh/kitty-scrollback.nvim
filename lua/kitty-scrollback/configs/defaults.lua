@@ -32,6 +32,7 @@
 ---@field scrollback_columns integer|nil temporary column width during get-text operation to avoid hard wrapping (larger values may impact performance), see :h columns
 ---@field scrollback_tempfile boolean|nil if true, writes the scrollback buffer to a temporary file (used for external tools like ripgrep)
 ---@field close_after_yank boolean|nil if true, close kitty-scrollback.nvim after yanking to the clipboard register
+---@field sunset_notice boolean|nil if true, always show a notice about the future of kitty-scrollback.nvim. If false, never show it. If nil, only show it once
 local default_opts = {
   callbacks = nil,
   keymaps_enabled = true,
@@ -58,6 +59,7 @@ local default_opts = {
   visual_selection_highlight_mode = 'darken',
   scrollback_columns = 300,
   scrollback_tempfile = false,
+  sunset_notice = nil,
 }
 
 return default_opts

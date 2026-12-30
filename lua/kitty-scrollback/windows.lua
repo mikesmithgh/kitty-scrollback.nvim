@@ -215,4 +215,60 @@ M.show_status_window = function()
   end
 end
 
+---Create a file in the Neovim state directory to track that the notice was shown
+---@return boolean created false if the notice was already shown or the file cannot be created
+local function create_sunset_notice_marker()
+  local dir = vim.fs.joinpath(vim.fn.stdpath('state') --[[@as string]], 'kitty-scrollback')
+  if not pcall(vim.fn.mkdir, dir, 'p') then
+    return false
+  end
+  -- x fails if the file exists
+  local fd = vim.uv.fs_open(vim.fs.joinpath(dir, 'sunset-notice'), 'wx', tonumber('644', 8))
+  return fd ~= nil and vim.uv.fs_close(fd) == true
+end
+
+---Show a notice about the future of kitty-scrollback.nvim, only once unless opts.sunset_notice is set
+M.show_sunset_notice = vim.schedule_wrap(function()
+  local show = opts.sunset_notice
+  if show == nil then
+    -- do not show the notice if it cannot be tracked, otherwise it would be displayed every time
+    show = create_sunset_notice_marker()
+  end
+  if not show then
+    return
+  end
+  local issue_url = 'https://github.com/mikesmithgh/kitty-scrollback.nvim/issues/388'
+  local lines = {
+    'Kitty 1.0 is getting a built-in pager, so',
+    'kitty-scrollback.nvim may be sunset.',
+    'Nothing has been decided. Please share your feedback:',
+    issue_url,
+  }
+  local bufid = vim.api.nvim_create_buf(false, true)
+  vim.api.nvim_set_option_value('bufhidden', 'wipe', { buf = bufid })
+  vim.api.nvim_buf_set_lines(bufid, 0, -1, false, lines)
+  vim.api.nvim_buf_set_extmark(
+    bufid,
+    vim.api.nvim_create_namespace('scrollbacknvim'),
+    #lines - 1,
+    0,
+    { end_col = #issue_url, hl_group = 'Underlined', url = issue_url }
+  )
+  local winid = vim.api.nvim_open_win(bufid, false, {
+    relative = 'editor',
+    anchor = 'NE',
+    row = 1, -- below the status window
+    col = vim.o.columns,
+    width = math.max(1, math.min(#issue_url, vim.o.columns - 2)), -- 2 for the border
+    height = #lines,
+    zindex = 39,
+    style = 'minimal',
+    border = 'rounded',
+    focusable = false,
+    noautocmd = true,
+  })
+  vim.api.nvim_set_option_value('wrap', true, { win = winid, scope = 'local' })
+  vim.api.nvim_win_set_config(winid, { height = vim.api.nvim_win_text_height(winid, {}).all })
+end)
+
 return M
