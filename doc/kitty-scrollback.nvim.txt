@@ -1,5 +1,5 @@
 *kitty-scrollback.nvim.txt*                              kitty-scrollback.nvim
-                              For NVIM v0.12+    Last change: 2026 December 29
+                              For NVIM v0.12+    Last change: 2026 December 30
 
 ==============================================================================
 Table of Contents                    *kitty-scrollback.nvim-table-of-contents*
@@ -950,7 +950,7 @@ want. For example,
 
 <Plug>(KsbNormalYank)         <Leader>y    n                                  Maps to "+y
 
-<Plug>(KsbNormalYankLine)     <Leader>yy   n                                  Maps to "+yy
+<Plug>(KsbYankLine)           <Leader>yy   n                                  Maps to "+yy
   --------------------------------------------------------------------------------------------------------------------
 
 OPTIONAL SETUP                          *kitty-scrollback.nvim-optional-setup*
